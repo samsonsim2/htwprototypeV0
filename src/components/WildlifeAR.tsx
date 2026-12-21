@@ -8,7 +8,7 @@ import type { Wildlife } from './ar/wildlife';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { applyWildlifeMaterials } from './ar/wildlifeMaterials';
 
-const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: 7};
+const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: 1};
 
 function release(root: T.Object3D) {
   const textures = new Set<T.Texture>();
@@ -55,7 +55,8 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     anchor.visible = false;
     let renderer: T.WebGLRenderer, stream: MediaStream, session: XRSession, hits: XRHitTestSource;
     let model: T.Group, tree: T.Group;
-    const mixers: T.AnimationMixer[] = [];
+    const animate: ((seconds: number) => void)[] = [];
+    const peckAxis = new T.Vector3(0, 0, 1), peckRotation = new T.Quaternion();
     const candidate = new T.Vector3(), ground = new T.Vector3();
     let stableSince: number | undefined, fallbackSince = 0;
     let stopped=false, fallback=false, ready=false, growing=false, last=0, growth=0, timer=0;
@@ -90,7 +91,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         const birdOrModel = i ? clone(obj) : obj;
         const pivot = new T.Group();
         if (count === 2) {
-          pivot.position.set(i ? .26 : -.22, 0, i ? -.19 : .06);
+          pivot.position.set(i ? .15 : -.14, 0, i ? -.09 : .025);
           pivot.rotation.y = i ? 1.15 : -.48;
           pivot.scale.setScalar(i ? .92 : 1);
         }
@@ -102,7 +103,26 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
           action.time = i ? clip.duration * (.31 + Math.random() * .28) : 0;
           action.timeScale = count === 2 ? (i ? .87 : 1.09) : 1;
           action.play();
-          mixers.push(mixer);
+          const body = count === 2 ? birdOrModel.getObjectByName('Joint0') : undefined;
+          const head = count === 2 ? birdOrModel.getObjectByName('Joint1') : undefined;
+          const peckPeriod = i ? 5.1 : 4.3;
+          let elapsed = i ? 2.2 : .55;
+          const baseBody = body?.quaternion.clone(), baseHead = head?.quaternion.clone();
+          animate.push(seconds => {
+            if (body && baseBody) body.quaternion.copy(baseBody);
+            if (head && baseHead) head.quaternion.copy(baseHead);
+            mixer.update(seconds);
+            if (!body || !head || !baseBody || !baseHead) return;
+            baseBody.copy(body.quaternion);
+            baseHead.copy(head.quaternion);
+            elapsed += seconds;
+            const phase = elapsed % peckPeriod;
+            const dip = Math.max(0, 1 - Math.abs(phase - 1.4) / .55);
+            const secondDip = Math.max(0, 1 - Math.abs(phase - 2.05) / .31) * .75;
+            const depth = Math.sin(Math.max(dip, secondDip) * Math.PI / 2);
+            body.quaternion.premultiply(peckRotation.setFromAxisAngle(peckAxis, depth * .66));
+            head.quaternion.premultiply(peckRotation.setFromAxisAngle(peckAxis, depth * .34));
+          });
         }
       }
       anchor.add(group);
@@ -126,7 +146,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       setScanning(false);
       offer(false);
       clearTimeout(timer);
-      tell(kind === 'Five-v2' ? 'Tap the $5 note to reveal the Tembusu.' : '');
+      tell(kind === 'Five-v2' ? 'Tap the $5 note on the ground to reveal the Tembusu tree.' : '');
     }
     async function reveal() {
       if (growing || !model.visible) return;
@@ -141,8 +161,8 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         tree.scale.setScalar(.01);
         growth=.01;
         if (fallback) {
-          anchor.position.set(0, -1.45, -10);
-          camera.rotation.x = .16;
+          anchor.position.set(0, -.9, -2.5);
+          camera.rotation.x = -.12;
         }
         tell('Tembusu tree');
       } catch { if (!stopped) tell('Tree unavailable. Tap the note to try again.'); }
@@ -162,7 +182,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       if (stopped) return;
       const dt = Math.min(.06, Math.max(0, (time - last) / 1000));
       last = time;
-      mixers.forEach(mixer => mixer.update(dt));
+      animate.forEach(update => update(dt));
       if (growth > 0 && growth < 1) {
         growth = Math.min(1, growth + dt * 1.4);
         tree.scale.setScalar(1 - (1 - growth) ** 3);
@@ -268,9 +288,9 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     <video muted autoPlay playsInline ref={video} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>
     <div ref={host} style={{position:'absolute',inset:0,touchAction:'none'}}/>
     <button type="button" className="ar-capsule" style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',left:16}} onClick={close}>Back to map</button>
-    <div style={{position:'absolute',bottom:'calc(24px + env(safe-area-inset-bottom))',left:16,right:16,display:'grid',justifyItems:'center',gap:10,pointerEvents:'none'}}>
-      {hint && !scanning && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:0,textAlign:'center'}}>{hint}</p>}
-      {scanning && <div role="status" style={{background:'rgba(0,0,0,.82)',color:'white',padding:'20px 24px',maxWidth:340,textAlign:'center'}}>
+    {scanning && <div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16,pointerEvents:'none'}}>
+      <div role="status" style={{background:'rgba(0,0,0,.64)',color:'white',padding:'22px 24px',width:'min(100%, 340px)',
+        boxSizing:'border-box',display:'grid',justifyItems:'center',alignContent:'center',gap:8,textAlign:'center'}}>
         <style>{`
           .wildlife-scan-phone { animation: wildlife-scan 2.2s ease-in-out infinite; transform-origin: center; }
           @keyframes wildlife-scan { 0%,100% { transform:translateX(-12px) rotate(-14deg) } 50% { transform:translateX(12px) rotate(14deg) } }
@@ -282,7 +302,9 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         </svg>
         <div><strong>{cameraPreview ? 'Aim at the ground' : 'Scan the ground'}</strong></div>
         <div>{cameraPreview ? 'Angle your phone down slightly. The model will appear in the camera preview automatically.' : 'Point your phone at the ground and slowly sweep it left and right. Hold steady when you find a flat area.'}</div>
-      </div>}
+      </div></div>}
+    <div style={{position:'absolute',bottom:'calc(24px + env(safe-area-inset-bottom))',left:16,right:16,display:'grid',justifyItems:'center',gap:10,pointerEvents:'none'}}>
+      {hint && !scanning && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:0,textAlign:'center'}}>{hint}</p>}
       {(failed || offerCamera) && <button type="button" className="ar-capsule" style={{pointerEvents:'auto'}}
         onClick={failed ? onRetry : actions.current}>{failed ? 'Retry' : 'Use camera preview'}</button>}
     </div>
