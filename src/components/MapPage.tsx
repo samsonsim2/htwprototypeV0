@@ -12,7 +12,9 @@ import { Navigation, Play, Pause, Settings, Layers, Moon, Sun } from 'lucide-rea
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { BOARDING_AUDIO_URL, getStoredPins, LocationPin } from '../config';
-import { journeyPins, walkingPath, isWalkingStop, WALKING_STOP_IDS, nearWalkingPath, backOnBusPath } from '../journeyRoutes';
+import { journeyPins, isWalkingStop, WALKING_STOP_IDS, nearWalkingPath, backOnBusPath } from '../journeyRoutes';
+import { macritchieWalkingRoute } from '../macritchieWalkingRoute';
+import { projectWalkingProgress, advanceWalkingProgress } from '../walkingProgress';
 import MagneticField from './MagneticField';
 import MapDebugOverlays from './MapDebugOverlays';
 import DebugAudioPanel from './DebugAudioPanel';
@@ -23,28 +25,11 @@ import DirectionGuides from './DirectionGuides';
 import JourneyOpening from './JourneyOpening';
 import usePlaybackField from './usePlaybackField';
 import FieldDebugPanel, { DEFAULT_FIELD_SETTINGS } from './FieldDebugPanel';
-import type { EncounterKind } from './ar/characters';
 import { launchGroundAR, type GroundARLaunch } from './ar/session';
-import { launchHandCamera, type HandCameraLaunch } from './ar/handCamera';
+import { wildlifeAt, type Wildlife } from './ar/wildlife';
 
-const ARExperience = React.lazy(() => import('./ARExperience'));
-const HandARExperience = React.lazy(() => import('./HandARExperience'));
-const HAND_FILTER_STOP_ID = 'pin-11';
-const groundEncounters: Record<string, EncounterKind> = {
-  'pin-9': 'mynas',
-  'pin-9b': 'mynas',
-  'pin-10': 'bun',
-  'pin-11b': 'rubber-tree',
-};
-// Keep AR encounters configured while their placement is being decided.
-const SHOW_AR_FILTER_BUTTONS = false;
-const encounterLabels: Record<string, string> = {
-  'pin-9': 'Meet the mynas in AR',
-  'pin-9b': 'Meet the mynas in AR',
-  'pin-10': 'Find the pink bun in AR',
-  [HAND_FILTER_STOP_ID]: 'Try the hand filter in AR',
-  'pin-11b': 'Tap a rubber tree in AR',
-};
+const WildlifeAR = React.lazy(() => import('./WildlifeAR'));
+const MANUAL_PAVILION_IDS = new Set(['pin-11', 'pin-11b', 'pin-12']);
 
 class ARLoadBoundary extends React.Component<{ onClose: () => void; launch: { dispose: () => Promise<void> }; children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -86,9 +71,11 @@ function getDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
 type RoutePathProps = {
   pins: LocationPin[];
   animated?: boolean;
+  pedestrian?: boolean;
+  progress?: number;
 };
 
-function RoutePath({ pins, animated = true }: RoutePathProps) {
+function RoutePath({ pins, animated = true, pedestrian = false, progress = 0 }: RoutePathProps) {
   const map = useMap();
   useEffect(() => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -98,13 +85,15 @@ function RoutePath({ pins, animated = true }: RoutePathProps) {
     svg.style.overflow = 'hidden';
     svg.setAttribute('aria-hidden', 'true');
     path.setAttribute('fill', 'none');
-    path.setAttribute('class', `route-path${animated ? '' : ' route-path-inactive'}`);
-    path.setAttribute('stroke', '#888888');
-    path.setAttribute('stroke-width', '0.5');
+    path.setAttribute('class', pedestrian ? 'walking-route-path' : `route-path${animated ? '' : ' route-path-inactive'}`);
+    path.setAttribute('stroke', pedestrian ? '#e53935' : '#888888');
+    path.setAttribute('stroke-width', pedestrian ? '3' : '0.5');
     path.setAttribute('stroke-linecap', 'round');
     path.setAttribute('stroke-linejoin', 'round');
     path.setAttribute('vector-effect', 'non-scaling-stroke');
     svg.appendChild(path);
+    const completedPath = path.cloneNode(false) as SVGPathElement;
+    if (pedestrian) svg.appendChild(completedPath);
     map.getPanes().overlayPane.appendChild(svg);
 
     const update = () => {
@@ -120,6 +109,39 @@ function RoutePath({ pins, animated = true }: RoutePathProps) {
       const precise = pins.map(pin => map.project([pin.lat, pin.lng], map.getZoom()).subtract(origin).subtract(offset))
         .filter((point, i, all) => i === 0 || point.distanceTo(all[i - 1]) > 0.001);
       if (precise.length < 2) { path.setAttribute('d', ''); return; }
+      if (pedestrian) {
+        // Round locally instead of a broad spline that could cut across roads.
+        // A geographic cap keeps the same shape at every zoom level.
+        const cornerLimit = map.project([pins[0].lat + 8 / 111320, pins[0].lng], map.getZoom())
+          .distanceTo(map.project([pins[0].lat, pins[0].lng], map.getZoom()));
+        let d = `M ${precise[0].x} ${precise[0].y}`;
+        for (let i = 1; i < precise.length - 1; i++) {
+          const before = precise[i - 1];
+          const corner = precise[i];
+          const after = precise[i + 1];
+          const incoming = corner.distanceTo(before);
+          const outgoing = corner.distanceTo(after);
+          const listeningStop = pins[i]?.id.startsWith('pin-');
+          const trim = listeningStop ? 0 : Math.min(cornerLimit, incoming * 0.35, outgoing * 0.35);
+          const entry = corner.add(before.subtract(corner).multiplyBy(trim / incoming));
+          const exit = corner.add(after.subtract(corner).multiplyBy(trim / outgoing));
+          d += ` L ${entry.x} ${entry.y} Q ${corner.x} ${corner.y} ${exit.x} ${exit.y}`;
+        }
+        const end = precise[precise.length - 1];
+        path.setAttribute('d', `${d} L ${end.x} ${end.y}`);
+        const length = path.getTotalLength();
+        path.setAttribute('stroke', '#999999');
+        path.setAttribute('stroke-width', '4');
+        path.style.filter = 'blur(0.65px)';
+        completedPath.setAttribute('d', path.getAttribute('d')!);
+        completedPath.setAttribute('stroke', '#254b39');
+        completedPath.setAttribute('stroke-width', '4');
+        completedPath.style.filter = 'blur(0.65px)';
+        const fraction = Math.max(0, Math.min(1, progress));
+        completedPath.style.display = fraction > 0 ? '' : 'none';
+        completedPath.setAttribute('stroke-dasharray', `${length * fraction} ${length + 1}`);
+        return;
+      }
       const handles = precise.map((point, i) => {
         const before = precise[Math.max(0, i - 1)];
         const after = precise[Math.min(precise.length - 1, i + 1)];
@@ -156,7 +178,7 @@ function RoutePath({ pins, animated = true }: RoutePathProps) {
       map.off('zoomend', show);
       svg.remove();
     };
-  }, [map, pins, animated]);
+  }, [map, pins, animated, pedestrian, progress]);
   return null;
 }
 function DebugMapFocus({ pin }: { pin: LocationPin | null }) {
@@ -170,7 +192,7 @@ function WalkingRouteFocus({ walking, pins }: { walking: boolean; pins: Location
   const map = useMap();
   useEffect(() => {
     if (!walking) return;
-    const stops = pins.filter(pin => isWalkingStop(pin.id));
+    const stops = pins;
     if (!stops.length) return;
     const size = map.getSize();
     const options = {
@@ -273,9 +295,19 @@ export default function MapPage() {
   const walkingRef = useRef(false);
   const navigationPins = useMemo(() => journeyPins(pins, walking), [pins, walking]);
   const busRoutePins = useMemo(() => journeyPins(pins, false), [pins]);
-  const walkingRoutePins = useMemo(() => walkingPath(pins), [pins]);
+  const walkingGeometry = useMemo(() => macritchieWalkingRoute(pins), [pins]);
   const [userPos, setUserPos] = useState<[number, number] | null>(null);
+  const [walkedMetres, setWalkedMetres] = useState(0);
+  const routeLength = useMemo(() => walkingGeometry.length
+    ? projectWalkingProgress(walkingGeometry, [walkingGeometry[0].lat, walkingGeometry[0].lng]).total : 0, [walkingGeometry]);
+  useEffect(() => {
+    if (!walking || !userPos || debugPlaybackRef.current) return;
+    const projected = projectWalkingProgress(walkingGeometry, userPos);
+    setWalkedMetres(previous => advanceWalkingProgress(previous, projected.along, projected.distance));
+  }, [walking, userPos, walkingGeometry]);
+  const walkingProgress = routeLength ? walkedMetres / routeLength : 0;
   const [activePin, setActivePin] = useState<LocationPin | null>(null);
+  const [waitingToListen, setWaitingToListen] = useState(false);
   const boardedBusRef = useRef(false);
   const [mtAlverniaBoarded, setMtAlverniaBoarded] = useState(false);
   const [showBoardingInstructions, setShowBoardingInstructions] = useState(true);
@@ -319,11 +351,9 @@ export default function MapPage() {
     setFadeSettings(value);
     try { localStorage.setItem('htw-audio-fade', JSON.stringify(value)); } catch { /* Session settings still apply. */ }
   };
-  const [arScene, setArScene] = useState<{ kind: EncounterKind; trackId: string; audioUrl: string; launch: GroundARLaunch } | null>(null);
-  const [handScene, setHandScene] = useState<{ trackId: string; audioUrl: string; launch: HandCameraLaunch } | null>(null);
-  const handLaunchRef = useRef<HandCameraLaunch | null>(null);
+  const [arScene, setArScene] = useState<{ kind: Wildlife; launch: GroundARLaunch } | null>(null);
   const arLaunchRef = useRef<GroundARLaunch | null>(null);
-  useEffect(() => () => { void arLaunchRef.current?.dispose().catch(() => {}); void handLaunchRef.current?.dispose(); }, []);
+  useEffect(() => () => { void arLaunchRef.current?.dispose().catch(() => {}); }, []);
   const arOpenRef = useRef(false);
   const debugPlaybackRef = useRef(false);
   const playbackRequestRef = useRef(0);
@@ -437,7 +467,7 @@ export default function MapPage() {
     }
   };
 
-  const playPinAudio = async (pin: LocationPin, boardingConfirmed = false) => {
+  const playPinAudio = async (pin: LocationPin, userConfirmed = false) => {
     if (!audioRef.current) return;
     if (pavilionFadeRef.current !== null) window.clearInterval(pavilionFadeRef.current);
     pavilionFadeRef.current = null;
@@ -453,8 +483,10 @@ export default function MapPage() {
     setAudioError(null);
     setActivePin(pin);
 
-    if (pin.id === 'pin-13' && !boardingConfirmed) {
-      setMtAlverniaBoarded(false);
+    const manualPavilion = MANUAL_PAVILION_IDS.has(pin.id) && !userConfirmed;
+    setWaitingToListen(manualPavilion);
+    if (!pin.audioUrl || manualPavilion || (pin.id === 'pin-13' && !userConfirmed)) {
+      if (pin.id === 'pin-13') setMtAlverniaBoarded(false);
       audioRef.current.pause();
       audioRef.current.removeAttribute('src');
       audioRef.current.load();
@@ -479,7 +511,7 @@ export default function MapPage() {
 
   const switchToPinAudio = async (nextPin: LocationPin) => {
     if (!audioRef.current || isSwitchingRef.current) return;
-    if (nextPin.id === 'pin-13') {
+    if (!nextPin.audioUrl || nextPin.id === 'pin-13' || MANUAL_PAVILION_IDS.has(nextPin.id)) {
       await playPinAudio(nextPin);
       return;
     }
@@ -516,6 +548,7 @@ export default function MapPage() {
       audioRef.current = incoming;
       playbackField.activate(incoming);
       setActivePin(nextPin);
+      setWaitingToListen(false);
       setElapsed(incoming.currentTime);
       setDuration(Number.isFinite(incoming.duration) ? incoming.duration : 0);
       setIsPlaying(true);
@@ -582,7 +615,7 @@ export default function MapPage() {
         window.clearTimeout(switchTimeoutRef.current);
       }
     };
-  }, [userPos, hasStarted, activePin, debugPlayback, arScene, handScene, walking, leavingBus]);
+  }, [userPos, hasStarted, activePin, debugPlayback, arScene, walking, leavingBus]);
 
   useEffect(() => {
     return () => {
@@ -702,33 +735,15 @@ export default function MapPage() {
     void switchToPinAudio(pin);
   };
 
+  const encounter = wildlifeAt(activePin?.id, activePin?.audioUrl === BOARDING_AUDIO_URL, pavilionContinued);
   const openAR = () => {
-    if (!activePin || !encounterLabels[activePin.id] || isSwitchingRef.current || arOpenRef.current) return;
-    if (activePin.id === HAND_FILTER_STOP_ID) {
-      const launch = launchHandCamera();
-      handLaunchRef.current = launch; arOpenRef.current = true;
-      if (switchTimeoutRef.current) window.clearTimeout(switchTimeoutRef.current);
-      switchTimeoutRef.current = null;
-      setHandScene({ trackId: activePin.id, audioUrl: activePin.audioUrl, launch });
-      return;
-    }
+    if (!encounter || isSwitchingRef.current || arOpenRef.current) return;
     const launch = launchGroundAR();
     arLaunchRef.current = launch;
     arOpenRef.current = true;
     if (switchTimeoutRef.current) window.clearTimeout(switchTimeoutRef.current);
     switchTimeoutRef.current = null;
-    setArScene({ kind: groundEncounters[activePin.id], trackId: activePin.id, audioUrl: activePin.audioUrl, launch });
-  };
-
-  const closeHandAR = () => {
-    void handLaunchRef.current?.dispose(); handLaunchRef.current = null;
-    arOpenRef.current = false; setHandScene(null);
-  };
-  const retryHandAR = () => {
-    if (!handScene) return;
-    void handLaunchRef.current?.dispose();
-    const launch = launchHandCamera(); handLaunchRef.current = launch;
-    setHandScene({ ...handScene, launch });
+    setArScene({ kind: encounter.kind, launch });
   };
 
   const closeAR = async () => {
@@ -772,7 +787,7 @@ export default function MapPage() {
     if (isSwitchingRef.current || pavilionContinued) return;
     if (activePin?.id === 'pin-13' && !mtAlverniaBoarded) return;
     playbackField.prepare();
-    if (!audioRef.current || !activePin) return;
+    if (!audioRef.current || !activePin?.audioUrl || waitingToListen) return;
 
     if (isPlaying) {
       audioRef.current.pause();
@@ -817,14 +832,14 @@ export default function MapPage() {
     (activePin?.id === 'pin-9' || (!debugPlayback && !!(userPos && nearWalkingPath(userPos, pins))));
 
   useEffect(() => {
-    if (!walking || leavingBus || arScene || handScene) return;
+    if (!walking || leavingBus || arScene) return;
     const position: [number, number] | null = debugPlayback
       ? (activePin ? [activePin.lat, activePin.lng] : null)
       : userPos;
     if (!position || !backOnBusPath(position, pins)) return;
     walkingRef.current = false;
     setWalking(false);
-  }, [walking, userPos, pins, debugPlayback, activePin, leavingBus, arScene, handScene]);
+  }, [walking, userPos, pins, debugPlayback, activePin, leavingBus, arScene]);
 
   const pavilionPrompt = !showOpening && ['pin-10', 'pin-11', 'pin-11b', 'pin-12'].includes(activePin?.id ?? '') ? (<motion.section className="pavilion-instructions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .65 }}>
           <h1>{pavilionContinued ? 'Ready for the next stretch?' : 'Stay here for this story.'}</h1>
@@ -833,7 +848,7 @@ export default function MapPage() {
           {pavilionContinued ? <button type="button" className="direction-guide-link" onClick={() => setShowPavilionGuide(true)}><span className="phone-info-icon" aria-hidden="true" /><span>View direction guides</span></button> : null}
         </motion.section>) : null;
   return (
-    <div inert={!!arScene || !!handScene} className={`relative w-full h-full bg-zinc-950${darkMap ? " dark-map" : ""}${showOpening ? " opening-active" : ""}`}>
+    <div inert={!!arScene} className={`relative w-full h-full bg-zinc-950${darkMap ? " dark-map" : ""}${showOpening ? " opening-active" : ""}`}>
       <div hidden={showOpening} className="map-header absolute top-0 left-0 right-0 z-[1000] pointer-events-none">
         <div className="map-header-row">
           <div className="map-toolbar">
@@ -912,11 +927,11 @@ export default function MapPage() {
             sampleAudio={playbackField.sample} />
           <DebugMapFocus pin={debugPlayback && !(walking && activePin && (isWalkingStop(activePin.id) || activePin.id === 'pin-9b')) ? activePin : null} />
           <MapDebugOverlays pins={pins} circles={showGeofences} labels={showLocationNames && showMarkers} activeId={activePin?.id} />
-          <WalkingRouteFocus walking={walking} pins={walkingRoutePins} />
+          <WalkingRouteFocus walking={walking} pins={walkingGeometry} />
           {hasStarted && !debugPlayback && <LocationMarker setUserPos={setUserPos} visible={showMarkers} followUser={!walking} />}
           {showRoute && <>
             <RoutePath pins={busRoutePins} />
-            <RoutePath pins={walkingRoutePins} animated={walking} />
+            <RoutePath pins={walkingGeometry} animated={walking} pedestrian progress={walkingProgress} />
           </>}
 
           {pins.map((pin) => (
@@ -990,20 +1005,31 @@ export default function MapPage() {
         {(activePin || canLeaveBus) && (
           <motion.div initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }}
             ref={audioCardRef} className="audio-card absolute z-[1000] text-zinc-800">
-            {(canLeaveBus || (SHOW_AR_FILTER_BUTTONS && activePin && encounterLabels[activePin.id])) &&
-              <div className="journey-actions">
-                {SHOW_AR_FILTER_BUTTONS && activePin && encounterLabels[activePin.id] &&
-                  <button type="button" className="journey-ar-launch" onClick={openAR}>{encounterLabels[activePin.id]}</button>}
-                {canLeaveBus &&
-                  <button type="button" className="journey-ar-launch" onClick={() => void leaveBus()}>I Left the Bus</button>}
-              </div>}
+            {canLeaveBus && <div className="journey-actions">
+              <button type="button" className="journey-ar-launch" onClick={() => void leaveBus()}>I Left the Bus</button>
+            </div>}
+            {encounter && <button type="button" style={{ marginBottom: 8 }} className="journey-ar-launch" onClick={openAR}>{encounter.label}</button>}
             {canBoardBus &&
               <button type="button" className="journey-ar-launch" onClick={boardBus}>I'm on the bus</button>}
-            <AnimatePresence mode="wait">{(activePin?.id === 'pin-10' || activePin?.id === 'pin-11' || activePin?.id === 'pin-11b' || activePin?.id === 'pin-12') && <motion.button key={pavilionContinued ? 'pavilion-back' : 'pavilion-continue'} type="button" className="journey-ar-launch" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .4 }} onClick={pavilionContinued ? goBackToPavilion : continuePavilionWalk}>{pavilionContinued ? 'Go back' : activePin?.id === 'pin-10' ? 'Continue walking' : activePin?.id === 'pin-12' ? 'Continue walking – end of walk' : `Continue walking – start part ${activePin?.id === 'pin-11b' ? 3 : 2}`}</motion.button>}</AnimatePresence>
+            <AnimatePresence mode="wait">
+              {activePin && (activePin.id === 'pin-10' || MANUAL_PAVILION_IDS.has(activePin.id)) && (
+                waitingToListen ? (
+                  <motion.button key="pavilion-listen" type="button" className="journey-ar-launch" onClick={() => {
+                    playbackField.prepare();
+                    void playPinAudio(activePin, true);
+                  }}>Sit and listen</motion.button>
+                ) : (
+                  <motion.button key={pavilionContinued ? 'pavilion-back' : 'pavilion-continue'} type="button" className="journey-ar-launch" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .4 }} onClick={pavilionContinued ? goBackToPavilion : continuePavilionWalk}>
+                    {pavilionContinued ? 'Go back' : activePin.id === 'pin-10' ? 'Continue walking' : activePin.id === 'pin-12' ? 'Continue walking - end of walk' : `Continue walking - start part ${activePin.id === 'pin-11b' ? 3 : 2}`}
+                  </motion.button>
+                )
+              )}
+            </AnimatePresence>
             {leavingBus && <p role="status" className="mb-2 text-xs">Switching to the walking route…</p>}
             {debugPlayback && <p className="debug-audio-status mb-2 text-xs font-bold">DEBUG AUDIO PREVIEW - GPS triggers paused</p>}
             <h2 className="mb-4 truncate font-mono text-sm font-normal tracking-wide" title={activePin?.name}>{activePin?.name ?? 'Optional MacRitchie walk'}</h2>
-            {activePin && <div className="flex items-start gap-2">
+            {activePin?.id === 'pin-17' && <p role="status" className="text-sm">You’ve reached the end of the journey.</p>}
+            {activePin?.audioUrl && !waitingToListen && <div className="flex items-start gap-2">
               <button type="button" onClick={toggleAudio} disabled={leavingBus || waitingAtMtAlvernia} aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
                 className="-mt-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-zinc-800">
                 {isPlaying ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current" />}
@@ -1029,15 +1055,8 @@ export default function MapPage() {
         )}
       </AnimatePresence>
       {arScene && <ARLoadBoundary key={arScene.launch.id} launch={arScene.launch} onClose={closeAR}><React.Suspense fallback={createPortal(<div className="ar-loading" role="dialog" aria-modal="true" aria-label="Loading AR"><p>Opening ground tracking…</p><button type="button" className="ar-capsule" onClick={closeAR}>Back to map</button></div>, arScene.launch.overlayRoot)}>
-        <ARExperience kind={arScene.kind} launch={arScene.launch} trackId={arScene.trackId} audioUrl={arScene.audioUrl}
-          audioRef={audioRef} playing={isPlaying} onToggleAudio={toggleAudio} onClose={closeAR} onRetry={retryAR} />
+        <WildlifeAR kind={arScene.kind} launch={arScene.launch} onClose={closeAR} onRetry={retryAR} />
       </React.Suspense></ARLoadBoundary>}
-      {handScene && <ARLoadBoundary key={`hand-${handScene.launch.id}`} launch={handScene.launch} onClose={closeHandAR}>
-        <React.Suspense fallback={createPortal(<div className="ar-loading" role="dialog" aria-modal="true" aria-label="Loading hand AR"><p>Opening hand filter…</p><button type="button" className="ar-capsule" onClick={closeHandAR}>Back to map</button></div>, handScene.launch.overlayRoot)}>
-          <HandARExperience launch={handScene.launch} trackId={handScene.trackId} audioUrl={handScene.audioUrl} audioRef={audioRef}
-            playing={isPlaying} onToggleAudio={toggleAudio} onClose={closeHandAR} onRetry={retryHandAR} />
-        </React.Suspense>
-      </ARLoadBoundary>}
       {[firstAudioRef, secondAudioRef].map((playerRef, index) => <audio
         key={index}
         ref={playerRef}

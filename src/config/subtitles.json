@@ -76,15 +76,15 @@
   "tracks": {
     "pin-1": {
       "location": "Ang Mo Kio Int",
-      "audioFile": "v9 01 Ang Mo Kio Int.mp3",
-      "duration": 448,
-      "sha256": "f3a93d7458f3f082a93d52a9c22d32e27c190d61b931670e830a900341d648f8",
+      "audioFile": "v10 01 Ang Mo Kio Int.mp3",
+      "duration": 512,
+      "sha256": "93744ec8ba1f09247739f8a5ce5f17aafd3adab3e8d37a5dc0414c14c9fbc45c",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
-      "script": "Welcome, Passenger of Time.\nThis is the voice of the Reclaimed Archive. The Voice of Memory collecting Fragments of\nforgotten histories, recordings, maps, and buried stories.\nI reveal traces hidden beneath the city. You are joining us on a journey called From Ulu\nThis is not simply a bus ride. It is an invitation to travel differently.\nTo look out of the window. To listen. To notice what usually passes by.\nI'm joined by Andrew Tay, who has spent many years observing and documenting Singapore's\nchanging landscape and advocating for the protection of its remaining wild spaces.\nTogether, we begin our journey here at Ang Mo Kio Bus Interchange, where bus 166 sets\nout across the island.\nHello, my name is Andrew. I'm a nature guide and nature educator.\nBesides Andrew, we are accompanied by two Mynas. Look out for two black birds nearby.\nYou have probably seen them before.\nthey are lovely birds. They came all the way from Java, Indonesia.\nAnd how did they get here? Well, they came a long time ago as cage birds.\nSo they were pet birds. And then they were brought over here from Java by the foreign workers from\nJava.\nAnd some of them have escaped or were released into our environment here and now.\nThey are everywhere.\nIt's the number one most common bird in Singapore at the moment.\nThey walk between our feet, collecting what we leave behind.\nCrumbs. Seeds.\nStories.\nThroughout this journey, they may have something to say.\nMakan? Makan. Time to eat?\nYou hear that bell?\nThe kueh\nWah, look at the colors... and the smell of the Rojak and the smoky Otah.\nBeen here long time. Longer than all this.\nCorrect. Humans rush past. We stay close. Crumbs come to us.\nWe are everywhere.\nBecause this is where things fall.\nStay close.\nWe listen before things change.\nWe take what comes while it’s here.\nAlong the way, if you listen carefully, another voice may\nemerge. The Fig Child. A spirit belonging to an old Grey Fig tree in Ulu\nPandan, more than a century old. The forest remembers things differently.\nAnd it speaks in its own time.\nLook at your screen.\nI am here,\nSearch for me, please.\nNow make your way towards the Bus 166.\nLook for the markers on the floor. We will depart shortly.\nWelcome aboard.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "script": "Welcome, Passenger of Time.\nThis is the voice of the Reclaimed Archive. The Voice of Memory collecting Fragments of\nforgotten histories, recordings, maps, and buried stories.\nI reveal traces hidden beneath the city. You are joining us on a journey called From Ulu\nThis is not simply a bus ride. It is an invitation to travel differently.\nTo look out of the window. To listen. To notice what usually passes by.\nI'm joined by Andrew Tay, who has spent many years observing and documenting Singapore's\nchanging landscape and advocating for the protection of its remaining wild spaces.\nTogether, we begin our journey here at Ang Mo Kio Bus Interchange, where bus 166 sets\nout across the island.\nHello, my name is Andrew. I'm a nature guide and nature educator.\nBesides Andrew, we are accompanied by two Mynas. Look out for two black birds nearby.\nYou have probably seen them before.\nthey are lovely birds. They came all the way from Java, Indonesia.\nAnd how did they get here? Well, they came a long time ago as cage birds.\nSo they were pet birds. And then they were brought over here from Java by the foreign workers from\nJava.\nAnd some of them have escaped or were released into our environment here and now.\nThey are everywhere.\nIt's the number one most common bird in Singapore at the moment.\nThey walk between our feet, collecting what we leave behind.\nCrumbs. Seeds.\nStories.\nThroughout this journey, they may have something to say.\nMakan? Makan. Time to eat?\nYou hear that bell?\nYou hear that bell? The kueh stall is ready.\nWah, look at the colors... and the smell of the Rojak and the smoky Otah.\nBeen here long time. Longer than all this.\nCorrect. Humans rush past. We stay close. Crumbs come to us.\nWe are everywhere.\nBecause this is where things fall.\nStay close.\nWe listen before things change.\nWe take what comes while it’s here.\nAlong the way, if you listen carefully, another voice may\nemerge. The Fig Child. A spirit belonging to an old Grey Fig tree in Ulu\nPandan, more than a century old. The forest remembers things differently.\nAnd it speaks in its own time.\nLook at your screen.\nI am here,\nSearch for me, please.\nNow make your way towards the Bus 166.\nLook for the markers on the floor. We will depart shortly.\nWelcome aboard.",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -333,7 +333,8 @@
           "start": 129.94,
           "end": 130.94,
           "lines": [
-            "The kueh"
+            "You hear that bell? The kueh",
+            "stall is ready."
           ]
         },
         {
@@ -497,15 +498,15 @@
     },
     "boarding": {
       "location": "Ang Mo Kio Int (Get on bus)",
-      "audioFile": "v9 01 Boarding Ang Mo Kio Int (get on bus).mp3",
-      "duration": 336.0,
-      "sha256": "83c74e058d4fa75f0581ea851f368d83720cd34ca851cbb19e38a431f612b020",
+      "audioFile": "v10 02 Ang Mo Kio Int Exit.mp3",
+      "duration": 336.013,
+      "sha256": "249c663b747afd903afeea245385be4781f38bedbc55f53e29f113764fb92916",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Welcome,\nPassenger of Time.\nI am Bus 166.\nYou have joined me in motion.\nFor as long as you decide, I will carry you across the island—along housing estates\nand reservoirs,\nunder tunnels and over old rivers, towards a forest that may soon\nvanish…or survive. Look out through my windows, construction\nzones pass by—the North–South Corridor in the making.\nThe city rehearses its next version.\nPeople wait at the next stop. The future arrives in stages.\nStay on board,\nor step off to wander a trail. Either way, this journey belongs to you.\nLet the outside world fade.\nLet the bus become your moving theatre.\nEverything you see is temporary.\nIncluding me.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Dialogue timing transferred from matching sections of the v8 waveform."
       ],
@@ -528,7 +529,7 @@
         },
         {
           "speaker": "bus-166",
-          "start": 15.0,
+          "start": 15,
           "end": 16.28,
           "lines": [
             "I am Bus 166."
@@ -661,15 +662,15 @@
     },
     "pin-2": {
       "location": "Blk 324",
-      "audioFile": "v9 02 Blk 324.mp3",
-      "duration": 296,
-      "sha256": "6635ff225b49ae464bd221a6615915b7f1b039a49a06090c61143ea32e6d6af5",
+      "audioFile": "v10 03 Blk 324.mp3",
+      "duration": 296.02,
+      "sha256": "19dd3350fe581991fa714f1468caada63cc149123292af63ae4b1e49ec6cb8ae",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "We are heading from Ulu towards Ulu. You won’t find a bus stop with this name.\nIt is our magical journey that carries the name. Stay on board, or prepare to wander a trail.\nUlu—in Malay—means\nupstream,\nremote, a place slightly out of sight.\nHulu hilir—upstream,\ndownstream. Back and forth.\nThe direct meaning would be that it's from the Malay, language is like very far away.\nA place slightly beyond sight. A place at the edge of the map.\nA place where paths become uncertain. That is where our journey begins.\nThe Archive talking so chim again. Upstream, downstream...\nI just follow my nose.\nYes, Javan mynas are very highly adaptable birds.\nAnd they are very street smart and urban savvy. So yes, they are quite fearless.\nAnd they learn to live with humans so well, you know, that they can survive in the city, in\nthe urban scape, eating crumbs, looking for any eat anything.\nYeah. And that's why they are so like the land surviving so well.\nyeah.\nI just follow smell. Curry puff. Waste. Bus fumes.\nThen heat.\nPanas. Panas.\nThen noise.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -873,15 +874,15 @@
     },
     "pin-3": {
       "location": "Blk 209",
-      "audioFile": "v9 03 Blk 209.mp3",
-      "duration": 244.3636875,
-      "sha256": "ff9e60c38e384d53deab17c0be1c67104aa3fcfdeaa7f86944d0199cc0e5cd4d",
+      "audioFile": "v10 04 Blk 209.mp3",
+      "duration": 244.376,
+      "sha256": "85e96284a8e610649527a01e9d14f3c6af8ef1c0dc47e71d5bf1635add0d53dc",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Old names always have a \"vibe,\" don't you think? Like Ang Mo Kio.\nYa lor. Red Hair Man Bridge. Ang Mo means \"Red Hair\" in Hokkien—how people used to\ndescribe the Caucasians.\nYou think it refers to Sir Thompson’s hair? He was quite the Ang Mo\nI still think it refers to tomatoes. Red and round!\nMuch better than a bridge.\nSpelling is fixed.\nMeaning is still in motion.\nYes. Tomato in the in the Hokkien dialect. In fact, in the Ang Mokio estate, just somewhere\ndown the road here, there's a sculpture of two tomatoes by the roadside.\nApproaching Kebun Baru. A unique place where birds gather to sing.\nEvery Sunday, bird singing competitions take place here.\nYou may step off Ang Mo Kio Pri Sch. Or stay with me.\nPlease note that birds are not allowed on the bus!\nYou hear that? The bus says birds not\nallowed! Discrimination leh!\nDon't care lah. Does the 166 think it can see us through the CCTV?\nWe are already here!\nWe won't drop anything, we are \"high-class\" birds.\nWe only drop some birdsong for the people.\nBut I’ve seen in the bird shops, there are still a lot of\nbirds that are captured from the wild to be sold as pet birds.\nSo this is something that you have to consider. You have to… Is it sustainable to be\nconstantly harvesting a resource from the from the wild where it's not an infinite\nsource.\nAnd with habitat degradation, all these wildlife are finding it even more difficult.\nIt’s a challenge for them to already survive in a shrinking habitat, much less\nto be captured and utilized that way.\nIt is quite a destructive industry actually,\nif the songbirds are not farmed for the hobby.\nListen! My friends are there!\nThe Mata Puteh—the Oriental White-eye—and the Zebra Doves.\nThe names might stay on the signs, but the sounds...\nlinger in the air long after we fly away.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -1199,15 +1200,15 @@
     },
     "pin-4": {
       "location": "Ang Mo Kio Pr Sch",
-      "audioFile": "v9 04 Ang Mo Kio Pr Sch.mp3",
-      "duration": 304.0,
-      "sha256": "b86b707254f17f6f98edfdef69b49657bc4d6c751c4fa8b5ae64bc7289d03889",
+      "audioFile": "v10 05 Ang Mo Kio Pr Sch.mp3",
+      "duration": 304.013,
+      "sha256": "0ae18fe3c12bb6339b8dbe879b425172f56c31c1344923761292b7a310f26d0f",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "All right, we are rolling! Mayflower Stop Ahead A good name, if\nyou like trees. Fewer flowers than promised, though.\nMayflower, the name of a ship that crossed the\nocean. People, beliefs, fears, ambitions—a floating beginning.\nHistory remembers the landing, not the uncertainty of the voyage.\nThey have planted a lot of lipstick palm. You see the lipstick palm at the foot of the\nblocks. The red, the palm with the red trunks. It's actually a native species of palm\nand it's totally extinct in the while here. Extinct in the wild.\nThey are all only found in gardens.\nIt’s the iconic logo of the Singapore Botanic Gardens.\nLeaves brushing concrete.\nRoots pressing into forgotten soil.\nWhere paths end, the fig begins.\nEh! Kallang River coming up. You feel that or not?\nSomething macam—like—creeping in.\nUlu vibes, man. My grandfather say we must say Ulu Kalang the old way.\nIf the humans only look at their digital charts, the forest goes quiet...\nand so do we.\nKallang carries the name of the Orang\nKallang, people of the river, present before the city and absent from its records now.\nBefore plantations and zoning maps, this area belonged to the indigenous inhabitants of\nSingapore — communities who lived not only on land but also on boats, moving between\nsea, river, and shore as part of a single environment.\nSo if you look along, that means they are the headwaters of the Kallang River, because after\nall the river will flow up to the sea. Of course, in the past Singapore was almost\ntotally covered by primary rainforest.\nApparently there was like huge tracks of freshwater swamp forests.\nRight now currently this ecosystem is so highly endangered in Singapore,\nya, only found in the few places in our central catchment.\nKallang Kallang. Kallang Kallang. Kallang Kallang, Kallang Kallang, Kallang Which\nis a nice linear park,\nbut the interesting thing about this part is that the river runs through it,\nand from here you can even walk to the headwaters of the current river, which is in the\nlower and upper Peirce Reservoir Park. So this river ends at Kallang MRT\nstation. So you can see the. Our roadsides here are very large,\nwith lots of big green trees flanking the road, with lots of\nepiphytic ferns and other plants growing on them, creating a very cool\ncanopy over the roads. We\nare going to be bypassing the or big\nbodies of\nfresh water like that.\nSo the reservoirs was created in the olden days to ensure a supply of fresh water\nfor the growing population.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Dialogue timing transferred from matching sections of the v8 waveform."
       ],
@@ -1477,7 +1478,7 @@
         {
           "speaker": "andrew-tay",
           "start": 165.4,
-          "end": 168.0,
+          "end": 168,
           "lines": [
             "ya, only found in the few places",
             "in our central catchment."
@@ -1570,7 +1571,7 @@
         {
           "speaker": "andrew-tay",
           "start": 220.97,
-          "end": 225.0,
+          "end": 225,
           "lines": [
             "are going to be bypassing the or",
             "big"
@@ -1578,7 +1579,7 @@
         },
         {
           "speaker": "andrew-tay",
-          "start": 225.0,
+          "start": 225,
           "end": 229.28,
           "lines": [
             "bodies of"
@@ -1614,15 +1615,15 @@
     },
     "pin-5": {
       "location": "Opp Blk 244",
-      "audioFile": "v9 05 Opp Blk 244.mp3",
-      "duration": 244,
-      "sha256": "abf767ab3ac4ec8491a80baa99a57e6e54c614ed4b7fa34d39a986319ea64071",
+      "audioFile": "v10 06 Opp Blk 244.mp3",
+      "duration": 244.01,
+      "sha256": "ebac1eeb8bde7f3c158c706f913e6b2358fd7326d267c59923418443bc8ea0df",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "See the forest now.\nBut underneath— the ground is not so quiet.\nBut the Smell is not the same anymore. Tembusu wood.\nPepper vines. Gambier sap. Now—quiet.\nEverything became the same. Rubber. Rubber. Rubber.\nRows and rows of trees that didn't even belong here.\nYeah, So rubber was brought in by the British to thank their viability as an economic\nplant, right. And it did very well here.\nSo the descendants of all those rubber trees that were planted here 200 years ago, they are\nstill around. You can see them, they are very common just by the\nroadside. Trees planted to bleed them. Latex in the trunks, latex in\nthe buckets, then latex in the tires. That’s how the city started rolling.\nSo it's not a native plant, rubber. It's originally from Brazil,\nthe Americas,\nbut sort of taken out of that and taken out of the Americas by the British colonists and tested\nin the rest of the Asian colonies.\nSo it's not a native plant, but a local. A locally danger\nprimate is able to eat it. So the Raffles\nbanded leaf monkey or the Raffles banded langur, we do have a very small colony of them\non the island, highly endangered.\nand they do in rubber, the green rubber, fruits and the leaves.\nthey manage to eat a non-native plant.\nYou can see them just by the roadside. Sometimes they do appear.\nThis is part of the Central Catchment Nature Reserve where they are found\nin. Raffles’ banded langur. Also known as the\nRaffles’ banded leaf monkey.\nNative to Singapore and southern Peninsular Malaysia.\nOnce found across Singapore, it is now restricted mainly to the Central Catchment Nature\nReserve.\nIt feeds primarily on leaves and fruit and spends most of its time in the forest canopy.\nOne of Singapore’s rarest native primates.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -1917,15 +1918,15 @@
     },
     "pin-6": {
       "location": "Aft Ang Mo Kio Ave 1",
-      "audioFile": "v9 06 Aft Ang Mo Kio Ave 1.mp3",
+      "audioFile": "v10 07 Aft Ang Mo Kio Ave 1.mp3",
       "duration": 320,
-      "sha256": "6a7e78694d75b2da77d3f880f5dbc5bbcd1fa74a3f67bdc82e52dac9b777f70f",
+      "sha256": "613dc434dfc9147e0f23a94fd4cf8a316cce069d8c210e4dbe583c1fff6770bc",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "I used to run on solid rubber rims— hard.\nEvery bump passed straight into the body.\nThe rubber came from trees. Planted in rows.\nTapped, collected, carried. Then there were more cars.\nMore roads. More wheels than before.\nI kept rolling.\nLatex turned.\nThe city moved. Once, buses like me were called mosquito buses— converted from old Ford cars,\nwith the back removed and three seats installed.\nThey had no fixed stops;\npassengers could board or alight wherever they wished.\nCommuters favoured them for their convenience and their frequent appearance.\nI was only a small boy carrying a chicken pressed tightly against my chest as I changed\nfrom one bus to the next. My father had sent me to deliver it to my aunt on Orchard Road.\nI was so shy, too paiseh even to reach up for the bell, shrinking a little each\ntime the chicken let out a startled squawk and other passengers turned to stare.\nI tried to calm it, holding it closer, tighter. Somewhere along the way, the bird went quiet.\nBy the time I reached my stop, it had died in my arms.\nLast time the buses used to be more laoya. They used to stink.\nAnd some of the conductors were cheeky, purposely pushing young women around just so they could\ntouch them. My friend used to carry a needle to poke them if they got too fresh!\nThe buses were very slow, no air conditioning, and the doors never closed\nYou hear that? A\nboy with a chicken on the bus! Alamak, so paiseh—so shy—he didn't even dare to press\nthe bell.\nLast time buses were very laoya one\nbroken and smelly.\nStank of sweat and livestock. And the conductors were so cheekopek always trying to touch\nthe young ladies.\nWindows all open, rattling through the heat. People carrying ducks and pigs like\nit's a moving wet market.\nBuses getting robbed, mosquitoes biting everyone...\nmovement was slow, but life was loud! Glad we fly outside there.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -2236,15 +2237,15 @@
     },
     "pin-7": {
       "location": "Aft Windsor Pk Rd",
-      "audioFile": "v9 07 Aft Windsor Pk Rd.mp3",
+      "audioFile": "v10 08 Aft Windsor Pk Rd.mp3",
       "duration": 384,
-      "sha256": "8e26acf6781099eceb8b2585c227f04530236a02a81892d3b46cf41f9c97522e",
+      "sha256": "5db8ac5c7f9d08236021b42e0bdeff126e1472d6e5f84ac79745c8061abf2829",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "We’re moving through Thomson now. A name people say quickly.\nIt belonged to a colonial surveyor who mapped this island before it was rearranged.\nThe road feels older than the name.\nQuiet houses.\nFlame trees.\nGardens behind low fences.\nBukit Kalang to Bukit Peirce— the Tree Top Walk rises about seven storeys high.\nThe ground keeps its own routes— paths that never became roads.\nEvery few stops, another name.\nFaber – Windsor - Shunfu They don’t match each other.\nThey sit side by side on the same slope.\nI'm most familiar with the name Flame Tree. Yeah, because the flame\ntree is the flame of the forest. A tree that is endemic and only found in the on\nthe island of Madagascar.\nBut it's highly ornamental.\nYeah. So, as you can tell by its name, flame free when it's in full bloom\nthe whole tree is covered with red flowers.\nthe flame tree or flame of the forest.\nThe Flame of the Forest. Delonix regia. Recognisable by its spreading\ncanopy and bright red-orange flowers. Introduced to Singapore as an ornamental tree,\nplanted along roads and in parks.\nThomson Road. Once a supply route. Later, a residential spine.\nNow a transit corridor, re-dug by the Cross-Island Line.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -2462,15 +2463,15 @@
     },
     "pin-7b": {
       "location": "Between 7 & 8",
-      "audioFile": "v9 07b Between 7 & 8.mp3",
-      "duration": 352.0000625,
-      "sha256": "a8bd675409ed921edd040565772549da8db051c8e10e7bf8142adfbb40fd03f9",
+      "audioFile": "v10 08b Between 8 & 9.mp3",
+      "duration": 373.211,
+      "sha256": "fbd9863fa7ad5170b45b66f4d95aba378a96394744a4b7fdf0a29fa300bf4ab6",
       "offsetSeconds": 0,
       "contentStatus": "ambient",
       "timingStatus": "not-applicable",
       "reviewStatus": "not-applicable",
       "script": "",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "No speech detected in the v8 recording; the source script also identifies this transition as ambient sound only."
       ],
@@ -2478,15 +2479,15 @@
     },
     "pin-8": {
       "location": "Thompson CC",
-      "audioFile": "v9 08 Thompson CC (formerly Shunfu Est).mp3",
+      "audioFile": "v10 09 Thomson CC (formerly Shunfu Est).mp3",
       "duration": 256,
-      "sha256": "5d5c69609b282bf89224441496092799c148cfcb8664dcdf9caac087408ebd82",
+      "sha256": "73a4138b0d5652d16a6b328b9a46982961a923c7145d8b6963723bff5e857efe",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Prepare to get off at Opp St. Theresa’s Home to wander a short trail to\nMacRitchie Reservoir, take in the view and come back or stay with me.\nThe forest is right there, sia. So close to the road, can almost touch the leaves.\nSo sometimes you get the wildlife conflict happening, right?\nBecause the houses are just exactly at the forest.\nAnd then of course, you get the monkeys, you get snakes coming in.\nYou get insects.\nSo there is the unfortunate thing is that there is no buffer area between the estate\nand the forest. problems like that happen.\nThe fake Child does not move.\nIt grows around what was built, and what was abandoned.\nSteel rusts. Concrete cracks.\nThe fake stays.\nquiet!\nSomeone else is coming. Someone speaks for the trees.\nI’ll stay nearby. The Archive is listening, and we can catch the gossip while he leads the\nway.\nListen to a living archive of the land.\napproaching Opp St. Theresa’s Home.\nYou have a choice.\nGet off at the next stop and take a short walk to MacRitchie, or stay with me and continue the\njourney.\nIf you get off, take the underpass to reach MacRitchie.\nI’ll meet you again along the way.\nFinally entering the forest.\nNext Station Opp St Theresa’s Home MacRitchie on the right.\nFolks used to call this ulu—upstream, a bit out of the way.\nWhat does it mean to belong in a place that won’t stop changing?\nGet off this station or stay with me and let’s listen to the silence between\nsounds.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -2765,15 +2766,15 @@
     },
     "pin-9": {
       "location": "Opp St. Theresa's Hme",
-      "audioFile": "v9 09 Opp St. Theresa_s Hme.mp3",
-      "duration": 232,
-      "sha256": "3b4af7f2bb3b396d599dd604a3c7755327977bd64ef1b906028a39ea1b2e207c",
+      "audioFile": "v10 10 Opp St Teresa_s Hme.mp3",
+      "duration": 232.02,
+      "sha256": "1124e03607915caf3b6f185561afb47ed965678711ababef0aa62c06815c3ec1",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "We are approaching at Opp St Theresa’s Home.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -2791,15 +2792,15 @@
     },
     "pin-9b": {
       "location": "Opp St. Theresa's Hme (Get off)",
-      "audioFile": "v9 09b Opp St. Theresa_s Hme (Get Off).mp3",
+      "audioFile": "v10 10b Opp St Teresa_s Hme (Get Off).mp3",
       "duration": 288,
-      "sha256": "a799fb2fcc0ddcaa852729f00c2c863f66608510f89fa1ad589b70812ac430d3",
+      "sha256": "6e4d2026e19679cc9214d52c6171e04c35d0c6286dc46a7f1785d18d3ca3e2a4",
       "offsetSeconds": 0,
       "contentStatus": "ambient",
       "timingStatus": "not-applicable",
       "reviewStatus": "not-applicable",
       "script": "",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Ambient track; no subtitles."
       ],
@@ -2807,15 +2808,15 @@
     },
     "pin-10": {
       "location": "Walk to MacRitchie 1 (Fig)",
-      "audioFile": "v9 10 Walk to Macritchie 1.mp3",
-      "duration": 271,
-      "sha256": "c096511159b0947a10777b5bdf96a094fee8cc35cddc1ead924770d4faa3c630",
+      "audioFile": "v10 11 Walk to Macritchie 1.mp3",
+      "duration": 192,
+      "sha256": "346cf034022e0e4b21bc8c8db213106711ee664be40ac9f6e656680845b5679a",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
-      "script": "Go and find me in there. Search for me. Please.\nI am here!\nWe have many different kinds of figs or species.\nAnd yeah, it's a strangler. if it's like, you know, growing beside a house on your roof, you\nknow, over a statue or beside another tree, it could eventually use that as a support\nand strangle it to death. If you have it on your roof, you don't remove it, one day you see one\nof the roots coming out of your toilet bowl.\nso they are very, the roots are very extensive. They're running all over the place, everywhere.\nYou\nhear that? Roots coming out of the toilet bowl! Scary sial\nAiya, don't listen to him. The humans are just scared because the Fig Child is looking for\nsunlight. We birds love it—rarely erased, always returning\nSo the tree will be aerial roots\nproduced from the main branches and coming down to the ground to form like lakes\nor stilts or the tree that is the incredible strangling fig tree, a kind of\nfig. The fig produced are not\npoisonous, but not really palatable to humans. …but the fruit eating\nanimals love it. So the monkeys, the squirrels on bills, fruit eating birds.\nwhatever drops to the ground,\nyou get like mouse deer, wild pigs feeding on them\nAnd soon it may strangle this other tree growing beside it\nnot because it's evil because they are both fighting for survival, right? And\nif the strangler fig can sort of use the neighboring tree as\na support for it to grow bigger and taller and higher, yeah, it will survive better.\nyeah. So yeah, the roots are very, very extensive and\nvery versatile.\nThey fear my roots because we search for what was lost.\nWe climb walls,\nstatues,\nrooftops—anything that remembers sunlight.\nI am a child of these trees.\nRare, almost erased.\nWhen one of us returns, the forest breathes a little deeper.\nI am up here!\nHelloo.\nDo you remember our kaki\nWhich khaki?\nOur friends who lived in the old trees. Now, when a tree falls, it’s just...\nsilent.\nNo voices,\nno nests.\nThe home breaks, and the birds don't come back. I keep listening for sounds that I'm\nmissing.\nThis is my story. Yes. I am a strangler.\nI do not begin on the ground. I begin in the air— on a roof, a wall,\na statue, the shoulder of another tree. I borrow what is already standing.\nI hold on.\nI wait.\nMy roots grow downward, slowly,\npatiently, finding cracks, pipes, drains, soil.\nThey spread everywhere— under tiles, through walls, sometimes even into your bathroom.\nPeople say I kill.\nBut that is not how I understand it. I surround. I outlast.\nI take the shape of what was there until it cannot breathe anymore.\nThis is not anger.\nIt is persistence.\nI am what happens when something small refuses to disappear.\nPoke you at the reservoir! Poke you at the reservoir",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "script": "FIG CHILD (soft, nearby)\nGo and find me in there. Search for me. Please.\nI am here!\nWe have many different kinds of figs or species. And yeah, it's\na strangler.\nif it's like, you know, growing beside a house on your roof, you\nknow, over a statue or beside another tree, it could\neventually use that as a support and strangle it to death.\nIf you have it on your roof, you don't remove it, one day you see\none of the roots coming out of your toilet bowl. so they are\nvery, the roots are very extensive. You see, they are\nrunning all over the place, everywhere.\nYou hear that? Roots coming out of the toilet bowl! Scary sial\n(Really scary).\nAiya, don't listen to him. The humans are just scared because\nthe Fig Child is looking for sunlight. We birds love\nit—rarely erased, always returning\nSo the tree will be aerial roots produced from the main branches\nand coming down to the ground to form like lakes or stilts or the\ntree that is the incredible strangling fig tree, a kind of\nfig. The fig produced are not poisonous, but not really\npalatable to humans.\n…but the fruit eating animals love it. So the monkeys, the\nsquirrels on bills, fruit eating birds. And whatever drops to the\nground, you get like mouse deer, wild pigs feeding on them\nAnd soon it may strangle this other tree growing beside it…\nnot because it's evil because they are both fighting for\nsurvival, right? And if the strangler fig can sort of use\nthe neighboring tree as a support for it to grow bigger\nand taller and higher, yeah, it will survive better. So yeah,\nthe roots are very, very extensive and very versatile.\nDo you remember our kaki (friends)?\nWhich friends?\nOur friends who lived in the old trees. Now, when a tree falls,\nit’s just... silence.\nYa lor. No voices, no nests. The home breaks, and the birds don't\ncome back. I keep listening for the sounds that are missing.",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -2823,7 +2824,15 @@
         {
           "speaker": "fig-child",
           "start": 6.86,
-          "end": 11.78,
+          "end": 9.186797385620915,
+          "lines": [
+            "FIG CHILD (soft, nearby)"
+          ]
+        },
+        {
+          "speaker": "fig-child",
+          "start": 9.186797385620915,
+          "end": 13.743442265795206,
           "lines": [
             "Go and find me in there. Search",
             "for me. Please."
@@ -2831,524 +2840,326 @@
         },
         {
           "speaker": "fig-child",
-          "start": 12.86,
-          "end": 13.62,
+          "start": 13.743442265795206,
+          "end": 14.712941176470588,
           "lines": [
             "I am here!"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 15.24,
-          "end": 18.54,
+          "start": 14.712941176470588,
+          "end": 19.625068990559186,
           "lines": [
             "We have many different kinds of",
-            "figs or species."
+            "figs or species. And yeah, it's"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 19.58,
-          "end": 24.6,
+          "start": 19.625068990559186,
+          "end": 22.081132897603485,
           "lines": [
-            "And yeah, it's a strangler. if",
-            "it's like, you know, growing",
+            "a strangler."
+          ]
+        },
+        {
+          "speaker": "andrew-tay",
+          "start": 22.081132897603485,
+          "end": 27.768859840232388,
+          "lines": [
+            "if it's like, you know, growing",
             "beside a house on your roof, you"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 24.6,
-          "end": 29.8,
+          "start": 27.768859840232388,
+          "end": 33.456586782861294,
           "lines": [
             "know, over a statue or beside",
-            "another tree, it could",
-            "eventually use that as a support"
+            "another tree, it could"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 29.8,
-          "end": 34.9,
+          "start": 33.456586782861294,
+          "end": 39.14431372549019,
           "lines": [
-            "and strangle it to death. If you",
-            "have it on your roof, you don't",
-            "remove it, one day you see one"
+            "eventually use that as a support",
+            "and strangle it to death."
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 34.9,
-          "end": 38.08,
+          "start": 39.14431372549019,
+          "end": 44.47655773420479,
           "lines": [
-            "of the roots coming out of your",
-            "toilet bowl."
+            "If you have it on your roof, you",
+            "don't remove it, one day you see"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 38.3,
-          "end": 42.44,
+          "start": 44.47655773420479,
+          "end": 49.808801742919385,
           "lines": [
-            "so they are very, the roots are",
-            "very extensive. They're running",
-            "all over the place, everywhere."
+            "one of the roots coming out of",
+            "your toilet bowl. so they are"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 43.56,
-          "end": 44.2,
+          "start": 49.808801742919385,
+          "end": 55.14104575163398,
           "lines": [
-            "You"
+            "very, the roots are very",
+            "extensive. You see, they are"
+          ]
+        },
+        {
+          "speaker": "andrew-tay",
+          "start": 55.14104575163398,
+          "end": 60.47328976034858,
+          "lines": [
+            "running all over the place,",
+            "everywhere."
           ]
         },
         {
           "speaker": "myna-2",
-          "start": 44.2,
-          "end": 47.34,
+          "start": 60.47328976034858,
+          "end": 65.51468409586056,
           "lines": [
-            "hear that? Roots coming out of",
-            "the toilet bowl! Scary sial"
+            "You hear that? Roots coming out",
+            "of the toilet bowl! Scary sial"
+          ]
+        },
+        {
+          "speaker": "myna-2",
+          "start": 65.51468409586056,
+          "end": 68.03538126361656,
+          "lines": [
+            "(Really scary)."
           ]
         },
         {
           "speaker": "myna-1",
-          "start": 47.66,
-          "end": 52.9,
+          "start": 68.03538126361656,
+          "end": 72.85055918663761,
           "lines": [
             "Aiya, don't listen to him. The",
-            "humans are just scared because",
-            "the Fig Child is looking for"
+            "humans are just scared because"
           ]
         },
         {
           "speaker": "myna-1",
-          "start": 52.9,
-          "end": 57.4,
+          "start": 72.85055918663761,
+          "end": 77.66573710965868,
           "lines": [
-            "sunlight. We birds love",
+            "the Fig Child is looking for",
+            "sunlight. We birds love"
+          ]
+        },
+        {
+          "speaker": "myna-1",
+          "start": 77.66573710965868,
+          "end": 82.48091503267973,
+          "lines": [
             "it—rarely erased, always",
             "returning"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 57.4,
-          "end": 63.62,
+          "start": 82.48091503267973,
+          "end": 88.2117308157831,
           "lines": [
-            "So the tree will be aerial roots"
+            "So the tree will be aerial roots",
+            "produced from the main branches"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 63.62,
-          "end": 69.84,
+          "start": 88.2117308157831,
+          "end": 93.94254659888645,
           "lines": [
-            "produced from the main branches",
             "and coming down to the ground to",
-            "form like lakes"
+            "form like lakes or stilts or the"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 69.84,
-          "end": 76.27,
+          "start": 93.94254659888645,
+          "end": 99.67336238198982,
           "lines": [
-            "or stilts or the tree that is",
-            "the incredible strangling fig",
-            "tree, a kind of"
+            "tree that is the incredible",
+            "strangling fig tree, a kind of"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 76.27,
-          "end": 80.89,
+          "start": 99.67336238198982,
+          "end": 105.40417816509319,
           "lines": [
-            "fig. The fig produced are not"
+            "fig. The fig produced are not",
+            "poisonous, but not really"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 80.89,
-          "end": 87.17,
+          "start": 105.40417816509319,
+          "end": 108.26958605664487,
           "lines": [
-            "poisonous, but not really",
-            "palatable to humans. …but the",
-            "fruit eating"
+            "palatable to humans."
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 87.17,
-          "end": 92.69,
+          "start": 108.26958605664487,
+          "end": 114.1835294117647,
           "lines": [
-            "animals love it. So the monkeys,",
-            "the squirrels on bills, fruit",
-            "eating birds."
+            "…but the fruit eating animals",
+            "love it. So the monkeys, the"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 94.43,
-          "end": 96.35,
+          "start": 114.1835294117647,
+          "end": 120.09747276688452,
           "lines": [
-            "whatever drops to the ground,"
+            "squirrels on bills, fruit eating",
+            "birds. And whatever drops to the"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 97.53,
-          "end": 101.47,
+          "start": 120.09747276688452,
+          "end": 126.01141612200435,
           "lines": [
-            "you get like mouse deer, wild",
-            "pigs feeding on them"
+            "ground, you get like mouse deer,",
+            "wild pigs feeding on them"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 102.83,
-          "end": 106.73,
+          "start": 126.01141612200435,
+          "end": 131.61835148874363,
           "lines": [
             "And soon it may strangle this",
-            "other tree growing beside it"
+            "other tree growing beside it…"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 107.49,
-          "end": 113.73,
+          "start": 131.61835148874363,
+          "end": 137.22528685548292,
           "lines": [
             "not because it's evil because",
-            "they are both fighting for",
-            "survival, right? And"
+            "they are both fighting for"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 113.73,
-          "end": 119.91,
+          "start": 137.22528685548292,
+          "end": 142.8322222222222,
           "lines": [
-            "if the strangler fig can sort of",
-            "use the neighboring tree as"
+            "survival, right? And if the",
+            "strangler fig can sort of use"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 119.91,
-          "end": 126.1,
+          "start": 142.8322222222222,
+          "end": 148.4391575889615,
           "lines": [
-            "a support for it to grow bigger",
+            "the neighboring tree as a",
+            "support for it to grow bigger"
+          ]
+        },
+        {
+          "speaker": "andrew-tay",
+          "start": 148.4391575889615,
+          "end": 154.0460929557008,
+          "lines": [
             "and taller and higher, yeah, it",
-            "will survive better."
+            "will survive better. So yeah,"
           ]
         },
         {
           "speaker": "andrew-tay",
-          "start": 126.44,
-          "end": 131.02,
+          "start": 154.0460929557008,
+          "end": 159.6530283224401,
           "lines": [
-            "yeah. So yeah, the roots are",
-            "very, very extensive and"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 131.02,
-          "end": 133.46,
-          "lines": [
-            "very versatile."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 134.3,
-          "end": 140.28,
-          "lines": [
-            "They fear my roots because we",
-            "search for what was lost."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 141.62,
-          "end": 142.88,
-          "lines": [
-            "We climb walls,"
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 143.74,
-          "end": 144.19,
-          "lines": [
-            "statues,"
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 145.08,
-          "end": 148.68,
-          "lines": [
-            "rooftops—anything that remembers",
-            "sunlight."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 150.2,
-          "end": 152.14,
-          "lines": [
-            "I am a child of these trees."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 153.28,
-          "end": 155.2,
-          "lines": [
-            "Rare, almost erased."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 156.76,
-          "end": 161.74,
-          "lines": [
-            "When one of us returns, the",
-            "forest breathes a little deeper."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 163.44,
-          "end": 166.78,
-          "lines": [
-            "I am up here!"
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 167.62,
-          "end": 168.4,
-          "lines": [
-            "Helloo."
+            "the roots are very, very",
+            "extensive and very versatile."
           ]
         },
         {
           "speaker": "myna-2",
-          "start": 169.5,
-          "end": 171.66,
+          "start": 159.6530283224401,
+          "end": 163.04627450980394,
           "lines": [
-            "Do you remember our kaki"
+            "Do you remember our kaki",
+            "(friends)?"
           ]
         },
         {
           "speaker": "myna-1",
-          "start": 171.66,
-          "end": 173.82,
+          "start": 163.04627450980394,
+          "end": 164.40357298474947,
           "lines": [
-            "Which khaki?"
+            "Which friends?"
           ]
         },
         {
           "speaker": "myna-2",
-          "start": 174.14,
-          "end": 178.54,
+          "start": 164.40357298474947,
+          "end": 169.8974001452433,
           "lines": [
             "Our friends who lived in the old",
-            "trees. Now, when a tree falls,",
-            "it’s just..."
+            "trees. Now, when a tree falls,"
           ]
         },
         {
           "speaker": "myna-2",
-          "start": 178.54,
-          "end": 178.99,
+          "start": 169.8974001452433,
+          "end": 172.6443137254902,
           "lines": [
-            "silent."
+            "it’s just... silence."
           ]
         },
         {
           "speaker": "myna-1",
-          "start": 179.46,
-          "end": 181.54,
+          "start": 172.6443137254902,
+          "end": 178.7521568627451,
           "lines": [
-            "No voices,"
+            "Ya lor. No voices, no nests. The",
+            "home breaks, and the birds don't"
           ]
         },
         {
           "speaker": "myna-1",
-          "start": 182.4,
-          "end": 182.96,
+          "start": 178.7521568627451,
+          "end": 184.86,
           "lines": [
-            "no nests."
-          ]
-        },
-        {
-          "speaker": "myna-1",
-          "start": 183.8,
-          "end": 188.56,
-          "lines": [
-            "The home breaks, and the birds",
-            "don't come back. I keep",
-            "listening for sounds that I'm"
-          ]
-        },
-        {
-          "speaker": "myna-1",
-          "start": 188.56,
-          "end": 189.01,
-          "lines": [
-            "missing."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 190.42,
-          "end": 196.91,
-          "lines": [
-            "This is my story. Yes. I am a",
-            "strangler."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 196.91,
-          "end": 203.37,
-          "lines": [
-            "I do not begin on the ground. I",
-            "begin in the air— on a roof, a",
-            "wall,"
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 203.61,
-          "end": 209.23,
-          "lines": [
-            "a statue, the shoulder of",
-            "another tree. I borrow what is",
-            "already standing."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 210.19,
-          "end": 211.09,
-          "lines": [
-            "I hold on."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 212.25,
-          "end": 212.81,
-          "lines": [
-            "I wait."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 214.09,
-          "end": 217.12,
-          "lines": [
-            "My roots grow downward, slowly,"
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 218.22,
-          "end": 224.42,
-          "lines": [
-            "patiently, finding cracks,",
-            "pipes, drains, soil."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 225.04,
-          "end": 231.72,
-          "lines": [
-            "They spread everywhere— under",
-            "tiles, through walls, sometimes",
-            "even into your bathroom."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 232.68,
-          "end": 233.94,
-          "lines": [
-            "People say I kill."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 235.1,
-          "end": 241.28,
-          "lines": [
-            "But that is not how I understand",
-            "it. I surround. I outlast."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 241.96,
-          "end": 247.22,
-          "lines": [
-            "I take the shape of what was",
-            "there until it cannot breathe",
-            "anymore."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 248.28,
-          "end": 249.62,
-          "lines": [
-            "This is not anger."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 250.48,
-          "end": 251.64,
-          "lines": [
-            "It is persistence."
-          ]
-        },
-        {
-          "speaker": "fig-child",
-          "start": 253.2,
-          "end": 257.02,
-          "lines": [
-            "I am what happens when something",
-            "small refuses to disappear."
-          ]
-        },
-        {
-          "speaker": "mynas",
-          "start": 258.94,
-          "end": 262.4,
-          "lines": [
-            "Poke you at the reservoir! Poke",
-            "you at the reservoir"
+            "come back. I keep listening for",
+            "the sounds that are missing."
           ]
         }
       ]
     },
     "pin-11": {
       "location": "Walk to MacRitchie 2 (Pavilion 1)",
-      "audioFile": "v9 11 Walk to Macritchie 2 (Pavillion 1).mp3",
-      "duration": 472.0,
-      "sha256": "8cb3f04c65e980b42c3d61d0c07fb2f24b69f07ea5baef9d2895500379d8002e",
+      "audioFile": "v10 12 Walk to Macritchie 2 (Pavillion 1).mp3",
+      "duration": 472.007,
+      "sha256": "208a99a4822346de0e5dc0adf0b7e4d4db8fdb180fd96efe37fca26ccbf91c43",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "So, We’ve got 17 to 20 reservoirs. in Singapore and all to create\na store of fresh water for the growing population, right?\nSo, yeah, they will dam it up, but this place, I’m sure is lower than the surrounding area,\nso which is why I think they selected this location also to create that depression to store\nwater. Yeah, so this was built in 1860-something by the British when they came here because they\nknew that the population is growing and they needed fresh water for for the people and for\nthe industries that are happening, for the plantations and whatnot, So this is the\noldest reservoir in Singapore. And we buy water, from Malaysia,\nsome of it will be stored here.\nSo this is actually named after a British municipal engineer, James McRitchie.\nThe locals still didn't say, no, we want a local name.\nThere are many places like Australia, they're all asking for their local aboriginal\nnames. Take away all the colonial names. But Singapore, no. We don't have too bad\nthe relationship with our colonies.\nSo I suppose Malay. Because all these places, Malay names, you know,\nlike Kallang, like Gelam, all these are Malay place names.\nBut MacRitchie, yeah. No, I don't know. I don't think there was any Malay village,\nThere was a rich compound lived in here. Until later, later on.\nBut you're talking about 200 years ago, most of these communities were coastal.\nNot inland. And also here, there weren't any, there wasn't a big reservoir like this.\nThere would be. There would be. Not McRitchie, but something else.\nHere mostly introduced species like tilapia from Africa,\njust cichlid fish from South America got lots. yeah Even the turtles that you see see\nstreaming about, the freshwater turtles, from America, not local.\nAll introduced and those are the ones that are like the foreign talent.\nThey thrive very well here. They do better than the locals.\nMacRitchie... James McRitchie. Why are the names must be Ang Mo names?\nAndrew says Singaporeans \"don't have a bad relationship\" with the colonists.\nBut last time this place was Bukit Kalang. Now it’s just a \"depression to store water.\nAnd look at the pond! Got Tilapia from Africa and turtles from America.\nAll \"Foreign Talent\" leh\nEven the turtles join the \"Foreign Talent\" debate.\nThey thrive better than the locals!\nLong-tailed macaque.\nNative to Singapore and widely distributed across Southeast Asia.\nThey live in social groups, mainly along forest edges and near water.\nAt MacRitchie Reservoir, they move between the forest, trails, roads, and visitor areas.\nThey are omnivores, feeding on fruits, leaves, insects,\nand other available food. Highly adaptable to human environments.\nDo not feed them. Do not carry food visibly.\nMaintain a distance.\nSay, Watch out your bag! It's so good at opening stuff.\nI don't think they know how to open a zipper and open a button.\nThey may accidentally pull it.\nOh, You saw it? Like using the hand to manipulate opening it.\nIt's zipper monkey. Because, yeah, they need to have.\nwhat do you call that\nThere's a monitor water monitor lizard over there.\nThen water monitor lizard. The buyout working there like a kamodo.\nIt's harmless.\nJust don't touch it, don't go near it. So, prowling and looking for food.\nMalayan water monitor. Varanus salvator. One of the largest lizards in Singapore.\nCommonly found near reservoirs, rivers, mangroves, and canals.\nA strong swimmer and opportunistic feeder, consuming fish, crabs, insects,\ncarrion, and other small animals. Frequently observed along the\nedges of\nthings,\nright?\nYeah. Big animals and small microbes, fungi, they're all coexisting.\nAnd benefiting each other and sustainably\nutilizing resources,\nnutrients.\nso we are at the edge, the eastern edge of the MacRitchie Reservoir.\nAnd along the banks you get the elevated boardwalk as well\nas the dirt trail that goes into the forest.\nHere you get lots of rubber trees.\nThe ones with the light green leaves, droopy light green leaves.\nIt's three leaflets to one stalk.\nSo all those against the sky? Yeah, those are also rubber.\nSo if you come here at the right season during a very hot day,\nyou'll hear a lot of loud pops coming from the tree tops.\nAnd you get the shells and the seeds of the rubber raining down on you.\nIt says it Sounds like gunfire. Yes, yes, quite a sharp crack, a pop.\nAnd then that's how they disperse their seeds by explosive action.\nYou can hear the call of the greater racket Bronco with a very\nmetallic call. Here you also get the long tailed macaques going\non to the senduduk. The senduduk is a native wildflower, a shrub with beautiful\npink flowers, and there you can see them plucking the blackberries of the\nsenduduk. These blackberries of the senduduk are edible, but we leave them for the wildlife.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Dialogue timing transferred from matching sections of the v8 waveform.",
         "Some revised dialogue still needs timing against the v9 recording."
@@ -4096,15 +3907,15 @@
     },
     "pin-11b": {
       "location": "Walk to MacRitchie 2b (Pavilion 2)",
-      "audioFile": "v9 11b Walk to Macritchie 2 (Pavillion 2).mp3",
+      "audioFile": "v10 12b Walk to Macritchie 2b (Pavillion 2).mp3",
       "duration": 96,
-      "sha256": "399408ffad4a322ba5d3b3958c3f86b5b076621c76f3bf293d0295d3fea93add",
+      "sha256": "5cb8ef4f009d82cb5a646e746ac3a956361e0d6f7401a07dbfd03ec1d253006b",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Does anyone need repellent, maybe you? Can I spray some repellent?\neh? You put, ah, put it down. eh? I also have patches.\nPatches not so good because when it gets sweaty, it drops.\nYeah, it’ll drop. Yeah, just spray a bit before you go.\nThere’s no cure for dengue fever.\nDengue is in Singapore. Malaria, no, but dengue, yes.\nYeah, Just put a bit, yeah.\nWah, that smell! Phew! So sharp, make my beak\nitchy.\nThat's Tiger Balm lah, bodoh\nYou call me bodoh?\nYa, stupid. My grandmother says it's \"biochemical engineering\"—a mix of old forest knowledge and\ncity science.\nBiochemical what?\nToo chim for me. I just know it’s in everyone’s bag, like a personal air-con for their skin.\nItem: Tiger Balm Category:\nPatent Medicine / Transcultural Ointment Origin: Developed in Yangon 1870s;\ncommercialised in Singapore by the Aw brothers, 1920s.\nCultural note: Marketed for pain relief, headaches, insect bites, congestion.\nUsed widely across Southeast Asia; migrated globally through diasporic trade routes.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -4292,15 +4103,15 @@
     },
     "pin-12": {
       "location": "Walk to MacRitchie 3 (Pavilion 3)",
-      "audioFile": "v9 12 Walk to Macritchie 3 (Pavillion 3).mp3",
-      "duration": 240.0,
-      "sha256": "9c804f40bd975e241dd15e3caa8acd124cb7b0f3e8f3fbb03a0e7ee5c4ca38c1",
+      "audioFile": "v10 13 Walk to Macritchie 3 (Pavillion 3).mp3",
+      "duration": 192,
+      "sha256": "fedd51439e85f956727a29dcc4b68927fafc9e51b58c6b6c263aec2e51b4f390",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
-      "script": "this is a very old gazebo. I'm sure it was like done in the\nlate 1800s and it's still around.\nIt's so lasting, the materials that they've used.\nAnd you get a good view of the reservoir.\nVictorian. You can come here with a lace umbrella\nThis was built by the British in the late 1800s. Or maybe early\n1900s. Yeah, original.\nAnd I think there's a colony of bats up there. Some evenings I come here to listen to the bats\nemerging from that hole.\nThey're like hiding in there, roosting in there.\nLook at that Gazebo. Someone said it’s \"Victorian.\" Sounds like a very\nfancy birdcage.\nVictorian or not, the bats love it. They roost in there while the humans take romantic photos\nwith their lace umbrellas.\nHere you get two very tall and upright tembusu trees\nanother native tree found on the rainforest edge.\nAnd in the olden days people won't say that you've got a heart of stone, they'll say\nyou've got a heart of tembusu because the wood in there is very hard.\nIf you go to Malaysia, sometimes on the roadside stalls, they will sell chopping boards made\nof the middle wood of the tembusu trunk. Yeah, Beautiful, they make it.\nyeah. So yeah, Heart of tembusu, meaning it's very hot.\nYou're very hard hearted. One of our native trees, you can see on our $5 note.\nDo I have a $5 note? Let me see.\nWah, check your feathers. You got a $5 note or not?\nThe tree is right there on the money.\nSiao ah? I only see trees on paper or in the water.\nThe real forest is being pushed away by all these new MRT lines.\nYa lor. The real forest is being pushed back, man.\nThe ground is so pressed, everything is just piling up.\nOne block on top of another, one road on top of another.\nSoon the only trees left will be the ones they print on the $5 note. If we want to\nsee a real Tembusu, we better look fast before it becomes another \"jigsaw puzzle.\nThis is a native one called the Simpo Ayay and the name is\nonomatopoeic, meaning that it’s the sound, it’s the sound that it makes.\nSo apparently when you cut it, it's got empty it’s got hollow stems that are packed with\ngas, you know, and then when you cut it, sometimes it gives you When the gas escapes, it’s got\nthat sound. So that's why it's simple.\nYeah, yeah. But no, we call it, the more polite name is Rojak Leaf.\nRojak meaning the local salad, and you use it to wrap a lot of food items, including tempeh,\nwhich is that fermented soybean cake. Every time you buy a piece of tempeh, it’s\nmostly in this leaf, Simpo Ayay Leaf.\nWah, Rojak! Now I’m hungry. Cucumber, youtiao, and that thick dark sauce...\nShiok! When the crumbs fall, I’m moving in.\nStay close, don't let the sparrows take it!\nThe pavilion at MacRitchie Reservoir Park. A rest point overlooking the reservoir.\nThe reservoir was completed in 1868 and was Singapore’s first impounding reservoir.\nOriginally known as the Impounding Reservoir, it was renamed MacRitchie Reservoir\nin 1922.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "script": "this is a very old gazebo. I'm sure it was like done in the\nlate 1800s and it's still around.\nIt's so lasting, the materials that they've used.\nAnd you get a good view of the reservoir.\nVictorian. You can come here with a lace umbrella\nThis was built by the British in the late 1800s. Or maybe early\n1900s. Yeah, original.\nAnd I think there's a colony of bats up there. Some evenings I come here to listen to the bats\nemerging from that hole.\nThey're like hiding in there, roosting in there.\nLook at that Gazebo. Someone said it’s \"Victorian.\" Sounds like a very\nfancy birdcage.\nVictorian or not, the bats love it. They roost in there while the humans take romantic photos\nwith their lace umbrellas.\nHere you get two very tall and upright tembusu trees\nanother native tree found on the rainforest edge.\nAnd in the olden days people won't say that you've got a heart of stone, they'll say\nyou've got a heart of tembusu because the wood in there is very hard.\nIf you go to Malaysia, sometimes on the roadside stalls, they will sell chopping boards made\nof the middle wood of the tembusu trunk. Yeah, Beautiful, they make it.\nyeah. So yeah, Heart of tembusu, meaning it's very hot.\nYou're very hard hearted. One of our native trees, you can see on our $5 note.\nDo I have a $5 note? Let me see.\nWah, check your feathers. You got a $5 note or not?\nThe tree is right there on the money.\nSiao ah? I only see trees on paper or in the water.\nThe real forest is being pushed away by all these new MRT lines.\nYa lor. The real forest is being pushed back, man.\nThe ground is so pressed, everything is just piling up.\nOne block on top of another, one road on top of another.\nSoon the only trees left will be the ones they print on the $5 note. If we want to\nsee a real Tembusu, we better look fast before it becomes another \"jigsaw puzzle.",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Dialogue timing transferred from matching sections of the v8 waveform."
       ],
@@ -4471,7 +4282,7 @@
         {
           "speaker": "andrew-tay",
           "start": 89.52,
-          "end": 95.0,
+          "end": 95,
           "lines": [
             "If you go to Malaysia, sometimes",
             "on the roadside stalls, they",
@@ -4480,7 +4291,7 @@
         },
         {
           "speaker": "andrew-tay",
-          "start": 95.0,
+          "start": 95,
           "end": 99.48,
           "lines": [
             "of the middle wood of the",
@@ -4597,126 +4408,28 @@
             "look fast before it becomes",
             "another \"jigsaw puzzle."
           ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 145.35,
-          "end": 151.29,
-          "lines": [
-            "This is a native one called the",
-            "Simpo Ayay and the name is"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 151.29,
-          "end": 156.65,
-          "lines": [
-            "onomatopoeic, meaning that it’s",
-            "the sound, it’s the sound that",
-            "it makes."
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 157.25,
-          "end": 163.37,
-          "lines": [
-            "So apparently when you cut it,",
-            "it's got empty it’s got hollow",
-            "stems that are packed with"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 163.37,
-          "end": 169.87,
-          "lines": [
-            "gas, you know, and then when you",
-            "cut it, sometimes it gives you",
-            "When the gas escapes, it’s got"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 169.87,
-          "end": 171.45,
-          "lines": [
-            "that sound. So that's why it's",
-            "simple."
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 172.37,
-          "end": 175.03,
-          "lines": [
-            "Yeah, yeah. But no, we call it,",
-            "the more polite name is Rojak",
-            "Leaf."
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 176.07,
-          "end": 181.13,
-          "lines": [
-            "Rojak meaning the local salad,",
-            "and you use it to wrap a lot of",
-            "food items, including tempeh,"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 181.13,
-          "end": 186.59,
-          "lines": [
-            "which is that fermented soybean",
-            "cake. Every time you buy a piece",
-            "of tempeh, it’s"
-          ]
-        },
-        {
-          "speaker": "andrew-tay",
-          "start": 186.59,
-          "end": 188.35,
-          "lines": [
-            "mostly in this leaf, Simpo Ayay",
-            "Leaf."
-          ]
-        },
-        {
-          "speaker": "myna-2",
-          "start": 188.35,
-          "end": 194.57,
-          "lines": [
-            "Wah, Rojak! Now I’m hungry.",
-            "Cucumber, youtiao, and that",
-            "thick dark sauce..."
-          ]
-        },
-        {
-          "speaker": "myna-1",
-          "start": 194.57,
-          "end": 197.47,
-          "lines": [
-            "Shiok! When the crumbs fall, I’m",
-            "moving in."
-          ]
-        },
-        {
-          "speaker": "myna-1",
-          "start": 198.73,
-          "end": 201.43,
-          "lines": [
-            "Stay close, don't let the",
-            "sparrows take it!"
-          ]
-        },
+        }
+      ]
+    },
+    "pin-12b": {
+      "location": "End of MacRitchie Walk",
+      "audioFile": "v10 13b End of Macritchie Walk.mp3",
+      "duration": 84.01,
+      "sha256": "b687a3fc707a03b6d3a3987deabc48ad3b563694de0facad86025ac861baa93f",
+      "offsetSeconds": 0,
+      "contentStatus": "speech",
+      "timingStatus": "machine-aligned",
+      "reviewStatus": "needs-human-review",
+      "script": "The pavilion at MacRitchie Reservoir Park. A rest point overlooking the reservoir.\nThe reservoir was completed in 1868 and was Singapore’s first impounding reservoir.\nOriginally known as the Impounding Reservoir, it was renamed MacRitchie Reservoir\nin 1922.\nThank you. Thank you for having me on this walk.\nPassenger of Time, this is the end of your walk.\nIf you want to continue the journey with me, follow the map to Mt\nAlvernia Hospital bus stop. I’ll meet you there. See you soon.",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
+      "notes": [
+        "Cue timings transferred from the original recordings using waveform matches against the v10 edit."
+      ],
+      "cues": [
         {
           "speaker": "archive",
-          "start": 203.19,
-          "end": 208.51,
+          "start": 12.09,
+          "end": 17.41,
           "lines": [
             "The pavilion at MacRitchie",
             "Reservoir Park. A rest point",
@@ -4725,8 +4438,8 @@
         },
         {
           "speaker": "archive",
-          "start": 209.37,
-          "end": 215.25,
+          "start": 18.27,
+          "end": 24.15,
           "lines": [
             "The reservoir was completed in",
             "1868 and was Singapore’s first",
@@ -4735,8 +4448,8 @@
         },
         {
           "speaker": "archive",
-          "start": 216.01,
-          "end": 222.46,
+          "start": 24.91,
+          "end": 31.36,
           "lines": [
             "Originally known as the",
             "Impounding Reservoir, it was",
@@ -4745,33 +4458,16 @@
         },
         {
           "speaker": "archive",
-          "start": 222.46,
-          "end": 223.5,
+          "start": 31.36,
+          "end": 32.4,
           "lines": [
             "in 1922."
           ]
-        }
-      ]
-    },
-    "pin-12b": {
-      "location": "End of MacRitchie Walk",
-      "audioFile": "v9 12b End of Macritchie.mp3",
-      "duration": 72.0,
-      "sha256": "7c21e0b40e38ccccae07520683582a7c390b3b5ff1ddcce134d2b9531e568c78",
-      "offsetSeconds": 0,
-      "contentStatus": "speech",
-      "timingStatus": "draft",
-      "reviewStatus": "needs-human-review",
-      "script": "Thank you. Thank you for having me on this walk.\nPassenger of Time, this is the end of your walk.\nIf you want to continue the journey with me, follow the map to Mt\nAlvernia Hospital bus stop. I’ll meet you there. See you soon.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
-      "notes": [
-        "Includes draft cues with estimated timings. Check against the v9 recording."
-      ],
-      "cues": [
+        },
         {
           "speaker": "andrew-tay",
-          "start": 12.03,
-          "end": 15.15,
+          "start": 35.03,
+          "end": 38.15,
           "lines": [
             "Thank you. Thank you for having",
             "me on this walk."
@@ -4779,8 +4475,8 @@
         },
         {
           "speaker": "bus-166",
-          "start": 17.5,
-          "end": 23.6,
+          "start": 40.5,
+          "end": 47.7,
           "lines": [
             "Passenger of Time, this is the",
             "end of your walk."
@@ -4788,8 +4484,8 @@
         },
         {
           "speaker": "bus-166",
-          "start": 24.36,
-          "end": 30.38,
+          "start": 47.7,
+          "end": 53.38,
           "lines": [
             "If you want to continue the",
             "journey with me, follow the map",
@@ -4798,8 +4494,8 @@
         },
         {
           "speaker": "bus-166",
-          "start": 30.38,
-          "end": 35.14,
+          "start": 53.38,
+          "end": 58.14,
           "lines": [
             "Alvernia Hospital bus stop. I’ll",
             "meet you there. See you soon."
@@ -4809,15 +4505,15 @@
     },
     "pin-13": {
       "location": "Mt Alvernia Hosp",
-      "audioFile": "v9 13 Mt Alvernia Hosp.mp3",
-      "duration": 256,
-      "sha256": "9daec337ad39b744e8925f6e536ccbbc9686eb98b0ccbfde68231680fc41e2ec",
+      "audioFile": "v10 14 Mt Alvernia Hosp.mp3",
+      "duration": 240.013,
+      "sha256": "2fb8c65f411f120691b361ecd0d2ae13b002bccffda6a1ded6dbdae707bf2f11",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Welcome back, Passenger of Time.\nDoors close.\nThe air shifts.\nCooler. Even. Contained.\nTemperature check. Internal environment: 27°C.\nExternal estimate: 31°C. Historical reference (19th century):\nMean recorded temperature: ~26°C. Data appended.\nA tiny little bit of forest, it does make a big difference.\nIt may be humid, but when you measure the temperature, it's cool.\nso shiok . The air-con in here is much better than the panas outside.\nYa lah, 27 degrees. I can finally close my beak and relax my feathers.\nI'm not even from here, you know. My ancestors came from the South, across the water.\nBut now I stay because the air is \"contained.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -4944,15 +4640,15 @@
     },
     "pin-13b": {
       "location": "Between 13&14",
-      "audioFile": "v9 13b Between 13&14.mp3",
+      "audioFile": "v10 14b Between 14&15.mp3",
       "duration": 256,
-      "sha256": "a839fb08cae2a3ba657671eaa3f6f3f82dd850fb1cc736db940894c19af8ef1b",
+      "sha256": "4b95f6459da78e42a105c46ba3916c14cb6bf84bb4ab1ae7d6df7ddce50961cf",
       "offsetSeconds": 0,
       "contentStatus": "ambient",
       "timingStatus": "not-applicable",
       "reviewStatus": "not-applicable",
       "script": "",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "No speech detected in the v8 recording; the source script also identifies this transition as ambient sound only."
       ],
@@ -4960,15 +4656,15 @@
     },
     "pin-14": {
       "location": "Opp S'pore Polo Club",
-      "audioFile": "v9 14 Opp S_pore Polo Club.mp3",
+      "audioFile": "v10 15 Opp S_pore Polo Club.mp3",
       "duration": 320,
-      "sha256": "3e59f80fc820a1f77d3af7eff9d80217e6d7cf3de29effd250d559a7f99391ee",
+      "sha256": "d6877bbe8351ab0887a5ece84fcb02253519b89abbbebaeacacbe9c39a9088c3",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Passengers of Time, We’re passing through a work zone.\nBelow us, the ground is being opened. An underpass taking shape.\nI roll on.\nOutside— machines, lanes, lights.\nTraffic tightening, loosening. I don’t slow for long.\nLook if you want. Or don’t. The sound carries us through.\nYou are now listening to a voice\nHello?\nCan you hear me? Yeah, I'm on the bus. No, no. I've got time.\nYeah… I did all those things.\nBut you can't really go there anymore.\nI don't know. Chance, I guess.\nIt's strange here sometimes.\nEverything works. You know what I mean? It works.\nNo, I'm still here.\nI think I'm just looking for something. I don't know what exactly.\nSome distance, maybe.\nA way to see it from outside.\nSorry, what? No. I'm listening.\nI think I'm just a bit… discontent.\nMaybe with how things are. Or how I am inside them.\nI don't know.\nEverything costs a lot in Singapore. I can never save much.\nI send what I can.\nYeah. Rent mostly. Food. Everything. I'm living alone here.\nIt's okay. Just quiet.\nSometimes too quiet.\nLondon was different. I don't mean better. Just— I didn't think so much before\ndoing something. I'd go somewhere. Spend money. See what happened.\nHere I calculate everything. Maybe I've just changed.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Machine-aligned to the v8 recording, with script-assisted text and speaker matching. Not manually verified word for word; accent, overlapping voices and quiet speech may need correction."
       ],
@@ -5239,15 +4935,15 @@
     },
     "pin-15": {
       "location": "Opp Novena Lodge",
-      "audioFile": "v9 15 Opp Novena Lodge.mp3",
-      "duration": 416.0,
-      "sha256": "2975a8230d9dd4370df3bfecaf304c469c7622633a97c20b30e065bb3e09aa54",
+      "audioFile": "v10 16 Novena Court (bef Novena Church).mp3",
+      "duration": 416,
+      "sha256": "d59916489261a4fcda555f4a4e97fb24183976dccc6a6a64ce99fd6d57a9c36a",
       "offsetSeconds": 0,
       "contentStatus": "speech",
       "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "BUS 166 here. On your left— the church that named a district.\nNovena: once a weekly devotion from 1949,\nbefore that, simply the ninth milestone,\nand before that, a cemetery.\nNames shift; the ground endures.\nWhat does it mean to belong? You’re part of this moving story too.\nLet’s listen for the quiet between the noises, and see what rises to meet us.\nEh, we are in Novena already. You know why they call it that?\nBecause of the weekly devotion from 1949.\nDevotion ah? My grandmother say last time people just called this the \"Ninth Milestone.\nVery ulu then.\nUlu only? Even earlier, it was a cemetery. First the dead, then the church, then the mall.\nThe ground stays, but the humans just keep changing the name labels.\nWelcome back, Passenger of Time. You have joined us in motion.\nI am Bus 166. I’ll take you for a ride through the times;\nWhat time is it? Where are we?\nWe are at KK hospital, before they called this place Kandang Kerbau\nthe buffalo enclosure.\nAttention please. In 1966 alone, KK Hospital welcomed more than\n39,000 births, the highest in the world. A baby factory?\nFor many, this is a place of hope, fear, and new beginnings.\nWe were sixteen in a two-room flat. You know… life was very different then.\nMy mother carried everything.\nI’m sixty-one this January,” he said, “and I grew up surrounded by women, all my sisters.”\nA memory of resilience woven into the ground beneath our feet.\nLittle India coming up!",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Includes draft cues with estimated timings. Check against the v9 recording."
       ],
@@ -5492,15 +5188,15 @@
     },
     "pin-15b": {
       "location": "Between 15&16",
-      "audioFile": "v9 15b Between 15&16.mp3",
+      "audioFile": "v10 16b Between 16&17.mp3",
       "duration": 256,
-      "sha256": "3ec62c126f4b374c1d0e44fe8574eb797f5fc41d7f7285bd3341e6ac0f66628a",
+      "sha256": "423c326d517ea2417d42396229f166c8afbad4f6a972c6a919aabb8403763c92",
       "offsetSeconds": 0,
       "contentStatus": "ambient",
       "timingStatus": "not-applicable",
       "reviewStatus": "not-applicable",
       "script": "",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "No speech detected in the v8 recording; the source script also identifies this transition as ambient sound only."
       ],
@@ -5508,15 +5204,15 @@
     },
     "pin-16": {
       "location": "Parish of Christ Ch",
-      "audioFile": "v9 16 Parish of Christ Ch.mp3",
-      "duration": 244.363,
-      "sha256": "d659980eb8f3dbbb628f14040013d4335da25b773e2bf23b0fdc5c0ae7926144",
+      "audioFile": "v10 17 Parish of Christ Ch.mp3",
+      "duration": 244.376,
+      "sha256": "b4c5282bd59604cdc29810e60580ffb1379abc76472d7c8902151cc81a98c37c",
       "offsetSeconds": 0,
       "contentStatus": "speech",
-      "timingStatus": "machine-aligned",
+      "timingStatus": "draft",
       "reviewStatus": "needs-human-review",
       "script": "Welcome back, Passenger of Time. You have joined us in motion.\nI am Bus 166.\nI’ll take you for a ride through the times.\nWhat time is it? Where are we? We are at KK hospital, before\nthey called this place Kandang Kerbau — the buffalo enclosure.\nLand first for animals,\nthen for mothers.\nAttention please. In 1966 alone, KK Hospital welcomed more than\n39,000 births, the highest in the world. A baby factory?\nFor many, this is a place of hope, fear, and new beginnings.\nYes, yes, I grew up with a surrounded by women,\nI got 11 sisters and I got four brothers.\nI'm number 15, my kid's sister is number 16 and she's got to be 60 soon.\nI'm 61 in January.\nYeah, it was in a two-room apartment.\nSo some of us were sleeping in the living room. Those were the days.\nmy sisters.” were born during the oldest ones were born during World War II\nIt was very tough for my mother, especially my mother was taking care of us mostly\nNot my father So yeah, it was tough times\nA memory of resilience\nwoven into the ground beneath our feet.\nEh, metal monster is moving!\nLittle India coming up! Get your beak ready—the spices there are going to make us sneeze!\nPassenger of Time.\nHere ends our journey—for now.\nWe have crossed the island together,\nthrough places that have changed, places that are changing, and places that may\nsoon exist only in memory.\nI have carried you as far as I can.\nBut the journey does not end when you leave the bus.\nTake with you what you have heard.\nLook again at the roads, the trees, the birds, the spaces between buildings.\nThe archive is not only behind us. It is being made every day.\nAnd perhaps, somewhere along the way, you have left something in it too.\nThis is Bus 166.\nThank you for travelling with me. Please take your belongings, and your memories, with you.",
-      "referenceScript": "HTW - Bus 166 Script - (Updated after Test) - 4th Nov - Clean.docx",
+      "referenceScript": "HTW - Bus 166 Script - 14th Dec 2026 - Clean.docx",
       "notes": [
         "Dialogue timing transferred from matching sections of the v8 waveform.",
         "Some revised dialogue still needs timing against the v9 recording."
@@ -5640,7 +5336,7 @@
         {
           "speaker": "andrew-tay",
           "start": 74.34,
-          "end": 76.0,
+          "end": 76,
           "lines": [
             "I'm 61 in January."
           ]
@@ -5820,7 +5516,7 @@
         {
           "speaker": "bus-166",
           "start": 167.3,
-          "end": 172.0,
+          "end": 172,
           "lines": [
             "And perhaps, somewhere along the",
             "way, you have left something in",
@@ -5829,7 +5525,7 @@
         },
         {
           "speaker": "bus-166",
-          "start": 173.0,
+          "start": 173,
           "end": 174.78,
           "lines": [
             "This is Bus 166."

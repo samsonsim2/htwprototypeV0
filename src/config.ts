@@ -1,26 +1,26 @@
-import audio1 from "./assets/audio/v9 01 Ang Mo Kio Int.mp3";
-import boardingAudio from "./assets/audio/v9 01 Boarding Ang Mo Kio Int (get on bus).mp3";
-import audio2 from "./assets/audio/v9 02 Blk 324.mp3";
-import audio3 from "./assets/audio/v9 03 Blk 209.mp3";
-import audio4 from "./assets/audio/v9 04 Ang Mo Kio Pr Sch.mp3";
-import audio5 from "./assets/audio/v9 05 Opp Blk 244.mp3";
-import audio6 from "./assets/audio/v9 06 Aft Ang Mo Kio Ave 1.mp3";
-import audio7 from "./assets/audio/v9 07 Aft Windsor Pk Rd.mp3";
-import audio7b from "./assets/audio/v9 07b Between 7 & 8.mp3";
-import audio8 from "./assets/audio/v9 08 Thompson CC (formerly Shunfu Est).mp3";
-import audio9 from "./assets/audio/v9 09 Opp St. Theresa_s Hme.mp3";
-import audio9b from "./assets/audio/v9 09b Opp St. Theresa_s Hme (Get Off).mp3";
-import audio10 from "./assets/audio/v9 10 Walk to Macritchie 1.mp3";
-import audio11 from "./assets/audio/v9 11 Walk to Macritchie 2 (Pavillion 1).mp3";
-import audio11b from "./assets/audio/v9 11b Walk to Macritchie 2 (Pavillion 2).mp3";
-import audio12 from "./assets/audio/v9 12 Walk to Macritchie 3 (Pavillion 3).mp3";
-import audio12b from "./assets/audio/v9 12b End of Macritchie.mp3";
-import audio13 from "./assets/audio/v9 13 Mt Alvernia Hosp.mp3";
-import audio13b from "./assets/audio/v9 13b Between 13&14.mp3";
-import audio14 from "./assets/audio/v9 14 Opp S_pore Polo Club.mp3";
-import audio15 from "./assets/audio/v9 15 Opp Novena Lodge.mp3";
-import audio15b from "./assets/audio/v9 15b Between 15&16.mp3";
-import audio16 from "./assets/audio/v9 16 Parish of Christ Ch.mp3";
+import audio1 from "./assets/audio/v10 01 Ang Mo Kio Int.mp3";
+import boardingAudio from "./assets/audio/v10 02 Ang Mo Kio Int Exit.mp3";
+import audio2 from "./assets/audio/v10 03 Blk 324.mp3";
+import audio3 from "./assets/audio/v10 04 Blk 209.mp3";
+import audio4 from "./assets/audio/v10 05 Ang Mo Kio Pr Sch.mp3";
+import audio5 from "./assets/audio/v10 06 Opp Blk 244.mp3";
+import audio6 from "./assets/audio/v10 07 Aft Ang Mo Kio Ave 1.mp3";
+import audio7 from "./assets/audio/v10 08 Aft Windsor Pk Rd.mp3";
+import audio7b from "./assets/audio/v10 08b Between 8 & 9.mp3";
+import audio8 from "./assets/audio/v10 09 Thomson CC (formerly Shunfu Est).mp3";
+import audio9 from "./assets/audio/v10 10 Opp St Teresa_s Hme.mp3";
+import audio9b from "./assets/audio/v10 10b Opp St Teresa_s Hme (Get Off).mp3";
+import audio10 from "./assets/audio/v10 11 Walk to Macritchie 1.mp3";
+import audio11 from "./assets/audio/v10 12 Walk to Macritchie 2 (Pavillion 1).mp3";
+import audio11b from "./assets/audio/v10 12b Walk to Macritchie 2b (Pavillion 2).mp3";
+import audio12 from "./assets/audio/v10 13 Walk to Macritchie 3 (Pavillion 3).mp3";
+import audio12b from "./assets/audio/v10 13b End of Macritchie Walk.mp3";
+import audio13 from "./assets/audio/v10 14 Mt Alvernia Hosp.mp3";
+import audio13b from "./assets/audio/v10 14b Between 14&15.mp3";
+import audio14 from "./assets/audio/v10 15 Opp S_pore Polo Club.mp3";
+import audio15 from "./assets/audio/v10 16 Novena Court (bef Novena Church).mp3";
+import audio15b from "./assets/audio/v10 16b Between 16&17.mp3";
+import audio16 from "./assets/audio/v10 17 Parish of Christ Ch.mp3";
 
 export const BOARDING_AUDIO_URL = boardingAudio;
 
@@ -231,9 +231,9 @@ export const DEFAULT_PINS: LocationPin[] = [
   },
   {
     "id": "pin-15",
-    "name": "Opp Novena Lodge",
-    "lat": 1.3236401441148236,
-    "lng": 103.84185833888529,
+    "name": "Novena Court (before Novena Church)",
+    "lat": 1.3224781662117508,
+    "lng": 103.84182144779314,
     "radius": 50,
     "audioUrl": audio15,
     "buttonLabel": "Play Audio 15",
@@ -258,6 +258,16 @@ export const DEFAULT_PINS: LocationPin[] = [
     "audioUrl": audio16,
     "buttonLabel": "Play Audio 16",
     "description": "Stop 16"
+  },
+  {
+    "id": "pin-17",
+    "name": "Little India",
+    "lat": 1.3065873660867908,
+    "lng": 103.84918534721695,
+    "radius": 50,
+    "audioUrl": "",
+    "buttonLabel": "End of journey",
+    "description": "Final GPS stop. No audio."
   }
 ];
 
@@ -275,6 +285,8 @@ export const getStoredPins = (): LocationPin[] => {
         : defaultPin.id;
       const saved = parsed.find(pin => pin.id === previousId);
       if (!saved || !Number.isFinite(saved.lat) || !Number.isFinite(saved.lng) || !Number.isFinite(saved.radius) || saved.radius <= 0) return defaultPin;
+      // Saved snapshots from the old route can otherwise restore Novena Lodge.
+      if (defaultPin.id === 'pin-15' && saved.name !== defaultPin.name) return defaultPin;
       const previousLabel = 'Play Audio ' + previousId.replace('pin-', '');
       return {
         ...defaultPin,

@@ -29,6 +29,10 @@ for (const element of pins.elements) {
   const properties = new Map(element.properties.filter(ts.isPropertyAssignment).map(property => [property.name.getText(source).replaceAll('"', ''), property.initializer]));
   const id = properties.get('id');
   const audio = properties.get('audioUrl');
+  if (id && ts.isStringLiteral(id) && id.text === 'pin-17') {
+    assert.ok(audio && ts.isStringLiteral(audio) && audio.text === '', 'Little India has no recording');
+    continue;
+  }
   assert.ok(id && ts.isStringLiteral(id) && audio && ts.isIdentifier(audio));
   const imported = imports.get(audio.text);
   assert.ok(imported);
@@ -37,7 +41,7 @@ for (const element of pins.elements) {
 assert.equal(pinAudio.size, 22);
 assert.deepEqual([...pinAudio.keys()].filter(id => /^pin-\d+$/.test(id)),
   Array.from({ length: 16 }, (_, i) => 'pin-' + (i + 1)), 'Main stop numbers are consecutive');
-assert.match(path.basename(pinAudio.get('pin-2')!), /^v9 02 Blk 324\.mp3$/);
+assert.match(path.basename(pinAudio.get('pin-2')!), /^v10 03 Blk 324\.mp3$/);
 assert.ok(![...pinAudio.values()].some(file => path.basename(file).includes('Boarding')), 'Boarding has no GPS trigger');
 const boardingImport = imports.get('boardingAudio');
 assert.ok(boardingImport);
@@ -75,4 +79,4 @@ for (const [id, track] of Object.entries(subtitleTracks)) {
 }
 assert.equal(subtitleTracks['pin-1'].cues[0].speaker, 'archive');
 assert.ok(subtitleTracks['pin-14'].cues.some(cue => cue.speaker === 'phone-caller'));
-console.log(`Verified ${checked} cues across ${Object.keys(subtitleTracks).length} v9 tracks, including 3 ambient tracks with no captions.`);
+console.log(`Verified ${checked} cues across ${Object.keys(subtitleTracks).length} v10 tracks, including ${ambient.size} ambient tracks.`);
