@@ -7,6 +7,7 @@ import { endGroundSession, type GroundARLaunch } from './ar/session';
 import type { Wildlife } from './ar/wildlife';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { applyWildlifeMaterials } from './ar/wildlifeMaterials';
+import { startIphoneGroundAR } from './ar/iphoneGroundAR';
 
 const notePrompt = 'Tap the $5 note on the ground\nto reveal the Tembusu tree';
 const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: 1};
@@ -53,13 +54,14 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     anchor.visible = false;
     let renderer: T.WebGLRenderer, session: XRSession, hits: XRHitTestSource;
     let model: T.Group, tree: T.Group;
+    let stopIphone: (() => void) | undefined;
     const animate: ((seconds: number) => void)[] = [];
     const peckAxis = new T.Vector3(0, 0, 1), peckRotation = new T.Quaternion();
     const candidate = new T.Vector3(), ground = new T.Vector3();
     let stableSince: number | undefined;
     let stopped=false, ready=false, growing=false, last=0, growth=0;
     const resize = () => {
-      if (!renderer || renderer.xr.isPresenting) return;
+      if (!renderer || launch.iphoneMotion || renderer.xr.isPresenting) return;
       const w=el.clientWidth || innerWidth, h=el.clientHeight || innerHeight;
       renderer.setSize(w,h);
       camera.aspect=w/h;
@@ -145,10 +147,29 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       if (!ready || !e.isPrimary) return;
       const rect=el.getBoundingClientRect();
       const uv=new T.Vector2(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height);
-      const view=renderer.xr.getCamera().cameras[0] || camera;
+      const view=launch.iphoneMotion ? camera : renderer.xr.getCamera().cameras[0] || camera;
       ray.setFromCamera(uv,view);
       if (anchor.visible && kind==='Five-v2' && model.visible && ray.intersectObject(model,true).length) {
         void reveal(); return;
+      }
+    }
+    function considerGround(time: number, point: {x:number;y:number;z:number} | null,
+      eye: {x:number;y:number;z:number}) {
+      if (!ready || anchor.visible) return;
+      if (!point || eye.y-point.y < .45 || Math.hypot(point.x-eye.x,point.z-eye.z) < .3 ||
+          Math.hypot(point.x-eye.x,point.z-eye.z) > 5) {
+        stableSince=undefined;
+        return;
+      }
+      ground.set(point.x,point.y,point.z);
+      if (stableSince === undefined || ground.distanceTo(candidate) > .16) {
+        candidate.copy(ground);
+        stableSince=time;
+      }
+      if (time-stableSince >= 350) {
+        anchor.position.copy(ground);
+        anchor.rotation.y=Math.atan2(eye.x-ground.x,eye.z-ground.z);
+        place();
       }
     }
     function draw(time: number, frame?: XRFrame) {
@@ -164,33 +185,31 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         const space = renderer.xr.getReferenceSpace();
         const pose = space && frame.getHitTestResults(hits)[0]?.getPose(space);
         const viewer = space && frame.getViewerPose(space);
-        if (pose && viewer && pose.transform.matrix[5] > .94) {
-          const point = pose.transform.position;
-          const eye = viewer.transform.position;
-          const distance = Math.hypot(point.x - eye.x, point.z - eye.z);
-          ground.set(point.x, point.y, point.z);
-          if (eye.y - point.y >= .45 && distance >= .3 && distance <= 5) {
-            if (stableSince === undefined || ground.distanceTo(candidate) > .16) {
-              candidate.copy(ground);
-              stableSince = time;
-            }
-            if (time - stableSince >= 350) {
-              anchor.position.copy(ground);
-              anchor.rotation.y = Math.atan2(eye.x - ground.x, eye.z - ground.z);
-              place();
-            }
-          } else stableSince = undefined;
-        } else stableSince = undefined;
+        if (viewer) considerGround(time, pose && pose.transform.matrix[5] > .94 ? pose.transform.position : null,
+          viewer.transform.position);
+        else stableSince=undefined;
       }
       renderer.render(scene, camera);
     }
     const ended=()=>{if(!stopped)close()};
     async function start() {
       if(stopped)return;
+      const asset=load(kind).then(obj=>{model=obj}).catch(()=>error('Could not load the model. Check your connection and retry.'));
+      if (launch.iphoneMotion) {
+        stopIphone=startIphoneGroundAR({
+          host:el,camera,motion:launch.iphoneMotion,
+          onRenderer:next=>{renderer=next;},
+          onFrame:(time,point)=>{considerGround(time,point,camera.position);draw(time);},
+          onError:()=>{if(!stopped)setTrackingUnavailable(true);},
+          needsGround:()=>!anchor.visible,
+        });
+        await asset;
+        if (!stopped && model) ready=true;
+        return;
+      }
       renderer=new T.WebGLRenderer({alpha:true,antialias:true});
       renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
       el.appendChild(renderer.domElement); resize();
-      const asset=load(kind).then(obj=>{model=obj}).catch(()=>error('Could not load the model. Check your connection and retry.'));
       try {
         session=await launch.session;
         if(stopped)return;
@@ -230,6 +249,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       window.removeEventListener('resize',resize);
       window.removeEventListener('keydown',escape);
       try {hits?.cancel()}catch{}
+      try {stopIphone?.()} catch {}
       renderer?.setAnimationLoop(null);
       release(scene); decoder.dispose(); renderer?.dispose(); renderer?.domElement.remove();
     };

@@ -24,7 +24,7 @@ export function endGroundSession(session: XRSession, timeoutMs = 4000) {
   return ending;
 }
 
-export type GroundARLaunch = { id: number; overlayRoot: HTMLDivElement; session: Promise<XRSession>; dispose: () => Promise<void> };
+export type GroundARLaunch = { id: number; overlayRoot: HTMLDivElement; session: Promise<XRSession>; iphoneMotion?: Promise<boolean>; dispose: () => Promise<void> };
 
 // Run in the original capsule click, before lazy loading or awaiting anything.
 export function launchGroundAR(): GroundARLaunch {
@@ -34,8 +34,18 @@ export function launchGroundAR(): GroundARLaunch {
   let disposed = false;
   let active: XRSession | null = null;
   let request: Promise<XRSession>;
+  let iphoneMotion: Promise<boolean> | undefined;
   try {
     if (!window.isSecureContext) throw new Error('Open the HTTPS version of the app to use ground-tracked AR.');
+    if (/iPhone|iPod|iPad/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      const motion = window.DeviceMotionEvent as typeof DeviceMotionEvent & {
+        requestPermission?: () => Promise<string>;
+      };
+      iphoneMotion = motion?.requestPermission?.().then(result => result === 'granted', () => false)
+        ?? Promise.resolve(true);
+      throw new DOMException('Use iPhone world tracking.', 'NotSupportedError');
+    }
     if (!navigator.xr) throw new DOMException('Ground tracking is unavailable.', 'NotSupportedError');
     request = navigator.xr.requestSession('immersive-ar', {
       requiredFeatures: ['hit-test', 'dom-overlay'], domOverlay: { root: overlayRoot },
@@ -50,7 +60,7 @@ export function launchGroundAR(): GroundARLaunch {
   // A rejection can precede loading the AR chunk. The UI still receives it.
   void session.catch(() => {});
   return {
-    id: ++nextLaunchId, overlayRoot, session,
+    id: ++nextLaunchId, overlayRoot, session, iphoneMotion,
     dispose: () => {
       disposed = true;
       if (active) return endGroundSession(active).then(() => overlayRoot.remove());
