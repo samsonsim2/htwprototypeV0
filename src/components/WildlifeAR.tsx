@@ -5,20 +5,26 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { endGroundSession, type GroundARLaunch } from './ar/session';
 import type { Wildlife } from './ar/wildlife';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { applyWildlifeMaterials } from './ar/wildlifeMaterials';
 
-const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: .65};
+const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: 7};
 
 function release(root: T.Object3D) {
   const textures = new Set<T.Texture>();
+  const materials = new Set<T.Material>();
+  const geometries = new Set<T.BufferGeometry>();
   root.traverse(o => {
     if (!(o instanceof T.Mesh)) return;
-    o.geometry.dispose();
+    geometries.add(o.geometry);
     if (o instanceof T.SkinnedMesh) o.skeleton.dispose();
     for (const m of [o.material].flat()) {
       for (const v of Object.values(m)) if (v instanceof T.Texture) textures.add(v);
-      m.dispose();
+      materials.add(m);
     }
   });
+  materials.forEach(material => material.dispose());
+  geometries.forEach(geometry => geometry.dispose());
   textures.forEach(t => { (t.image as ImageBitmap)?.close?.(); t.dispose(); });
 }
 
@@ -29,10 +35,10 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
   const video = useRef<HTMLVideoElement>(null);
   const [hint, tell] = useState('Opening camera…');
   const [failed, fail] = useState(false);
-  const [manual, setManual] = useState(false);
-  const [placed, setPlaced] = useState(false);
+  const [cameraPreview, setCameraPreview] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const [offerCamera, offer] = useState(false);
-  const actions = useRef({reset: () => {}, fallback: () => {}});
+  const actions = useRef(() => {});
   const close = () => void onClose().catch(() => tell('Tap Back to map again to close AR.'));
 
   useEffect(() => {
@@ -42,14 +48,16 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     const ray = new T.Raycaster();
     const decoder = new DRACOLoader().setDecoderPath('/wild/').setWorkerLimit(1);
     const loader = new GLTFLoader().setDRACOLoader(decoder);
-    const ring = new T.Mesh(new T.RingGeometry(.047,.054,48).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff}));
-    scene.add(anchor, ring, new T.HemisphereLight(0xfffaf0,0xcad3db,1.65));
-    const sun = new T.DirectionalLight(0xfff4df,2.2);
+    scene.add(anchor, new T.HemisphereLight(0xfffaf0,0xcad3db,1.35));
+    const sun = new T.DirectionalLight(0xfff4df,1.65);
     sun.position.set(3,6,4);
     scene.add(sun);
-    anchor.visible = ring.visible = false;
+    anchor.visible = false;
     let renderer: T.WebGLRenderer, stream: MediaStream, session: XRSession, hits: XRHitTestSource;
-    let model: T.Group, tree: T.Group, mixer: T.AnimationMixer;
+    let model: T.Group, tree: T.Group;
+    const mixers: T.AnimationMixer[] = [];
+    const candidate = new T.Vector3(), ground = new T.Vector3();
+    let stableSince: number | undefined, fallbackSince = 0;
     let stopped=false, fallback=false, ready=false, growing=false, last=0, growth=0, timer=0;
     const resize = () => {
       if (!renderer || renderer.xr.isPresenting) return;
@@ -60,38 +68,65 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     };
     const error = (msg:string) => {
       if (stopped) return;
-      tell(msg); fail(true); offer(false); clearTimeout(timer);
+      tell(msg); fail(true); offer(false); setScanning(false); clearTimeout(timer);
       stream?.getTracks().forEach(t=>t.stop());
     };
     async function load(name: keyof typeof widths) {
       const gltf=await loader.loadAsync('/wild/'+name+'.glb');
       const obj=gltf.scene;
       if (stopped) { release(obj); return; }
+      applyWildlifeMaterials(obj, name);
       obj.updateMatrixWorld(true);
-      const bounds=new T.Box3().setFromObject(obj,true);
-      const scale=widths[name]/bounds.getSize(new T.Vector3()).x;
-      const center=bounds.getCenter(new T.Vector3());
+      const bounds = new T.Box3().setFromObject(obj, true);
+      const size = bounds.getSize(new T.Vector3());
+      const scale = widths[name] / (name === 'Tembusu' ? size.y : size.x);
+      const center = bounds.getCenter(new T.Vector3());
       obj.scale.setScalar(scale);
-      obj.position.set(-center.x,-bounds.min.y,-center.z).multiplyScalar(scale);
-      const group=new T.Group();
-      group.add(obj);
-      anchor.add(group);
-      if (gltf.animations.length) {
-        mixer=new T.AnimationMixer(obj);
-        mixer.clipAction(gltf.animations[0]).play();
+      obj.position.set(-center.x, -bounds.min.y, -center.z).multiplyScalar(scale);
+      const group = new T.Group();
+      const count = name === 'Mynah-v5' ? 2 : 1;
+      const clip = gltf.animations[0];
+      for (let i = 0; i < count; i++) {
+        const birdOrModel = i ? clone(obj) : obj;
+        const pivot = new T.Group();
+        if (count === 2) {
+          pivot.position.set(i ? .26 : -.22, 0, i ? -.19 : .06);
+          pivot.rotation.y = i ? 1.15 : -.48;
+          pivot.scale.setScalar(i ? .92 : 1);
+        }
+        pivot.add(birdOrModel);
+        group.add(pivot);
+        if (clip) {
+          const mixer = new T.AnimationMixer(birdOrModel);
+          const action = mixer.clipAction(clip);
+          action.time = i ? clip.duration * (.31 + Math.random() * .28) : 0;
+          action.timeScale = count === 2 ? (i ? .87 : 1.09) : 1;
+          action.play();
+          mixers.push(mixer);
+        }
       }
+      anchor.add(group);
       return group;
     }
-    function reset() {
-      anchor.visible=false; setPlaced(false);
-      if (tree) tree.visible=false;
-      if (model) model.visible=true;
-      growth=0;
-      tell(fallback ? 'Camera mode · Tap the ground to position the model.' : 'Move slowly and aim at a flat patch of ground.');
-      if (!fallback) {
-        clearTimeout(timer);
-        timer=window.setTimeout(()=>{if(!anchor.visible) offer(true)},6500);
+    function beginScan() {
+      ready = true;
+      if (fallback) {
+        fallbackSince = performance.now();
+        tell('');
+        setScanning(true);
+        return;
       }
+      tell('');
+      setScanning(true);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { if (!anchor.visible) offer(true); }, 10000);
+    }
+    function place() {
+      anchor.visible = true;
+      setScanning(false);
+      offer(false);
+      clearTimeout(timer);
+      tell(kind === 'Five-v2' ? 'Tap the $5 note to reveal the Tembusu.' : '');
     }
     async function reveal() {
       if (growing || !model.visible) return;
@@ -105,6 +140,10 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         model.visible=false;
         tree.scale.setScalar(.01);
         growth=.01;
+        if (fallback) {
+          anchor.position.set(0, -1.45, -10);
+          camera.rotation.x = .16;
+        }
         tell('Tembusu tree');
       } catch { if (!stopped) tell('Tree unavailable. Tap the note to try again.'); }
       finally { growing=false; }
@@ -118,45 +157,53 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       if (anchor.visible && kind==='Five-v2' && model.visible && ray.intersectObject(model,true).length) {
         void reveal(); return;
       }
-      if (anchor.visible) return;
-      if (fallback) {
-        const depth=widths[kind]/(.62*Math.min(camera.aspect,1)*2*Math.tan(T.MathUtils.degToRad(camera.fov/2)));
-        anchor.position.copy(ray.ray.direction).multiplyScalar(-depth/ray.ray.direction.z);
-        anchor.rotation.set(kind==='Five-v2' ? .95 : .36,kind==='Five-v2'?0:-.35,0);
-        anchor.position.y-=widths[kind]*(kind==='Mynah-v5'?.3:.12);
-      } else {
-        if (!ring.visible) return;
-        anchor.position.copy(ring.position);
-        const eye=view.getWorldPosition(new T.Vector3());
-        anchor.rotation.set(0,Math.atan2(eye.x-anchor.position.x,eye.z-anchor.position.z),0);
-      }
-      anchor.visible=true; ring.visible=false; setPlaced(true); offer(false);
-      tell(kind==='Five-v2'?'Tap the $5 note to reveal the Tembusu.':fallback?'Camera mode · Use Reposition to move it.':'');
     }
-    function draw(time:number, frame?:XRFrame) {
-      if(stopped) return;
-      const dt=Math.min(.06,Math.max(0,(time-last)/1000)); last=time;
-      mixer?.update(dt);
-      if (growth>0 && growth<1) {
-        growth=Math.min(1,growth+dt*1.4);
-        tree.scale.setScalar(1-(1-growth)**3);
-        if(fallback) anchor.scale.setScalar(1/(1+4*growth));
+    function draw(time: number, frame?: XRFrame) {
+      if (stopped) return;
+      const dt = Math.min(.06, Math.max(0, (time - last) / 1000));
+      last = time;
+      mixers.forEach(mixer => mixer.update(dt));
+      if (growth > 0 && growth < 1) {
+        growth = Math.min(1, growth + dt * 1.4);
+        tree.scale.setScalar(1 - (1 - growth) ** 3);
       }
-      if (frame && hits && !anchor.visible && ready && !fallback) {
-        const space=renderer.xr.getReferenceSpace();
-        const pose=space && frame.getHitTestResults(hits)[0]?.getPose(space);
-        const valid=!!pose && pose.transform.matrix[5]>.91;
-        if(valid!==ring.visible) tell(valid?'Tap to place at the ring.':'Aim at a flat patch of ground.');
-        ring.visible=valid;
-        if(valid) ring.position.setFromMatrixPosition(new T.Matrix4().fromArray(pose.transform.matrix));
+      if (ready && !anchor.visible) {
+        if (fallback && time - fallbackSince >= 2400) {
+          const depth = kind === 'Five-v2' ? .8 : kind === 'Monitor' ? 3.1 : 1.55;
+          camera.rotation.x = -.35;
+          anchor.position.set(0, -depth * .59, -depth);
+          anchor.rotation.y = -.35;
+          place();
+        } else if (frame && hits && !fallback) {
+          const space = renderer.xr.getReferenceSpace();
+          const pose = space && frame.getHitTestResults(hits)[0]?.getPose(space);
+          const viewer = space && frame.getViewerPose(space);
+          if (pose && viewer && pose.transform.matrix[5] > .94) {
+            const point = pose.transform.position;
+            const eye = viewer.transform.position;
+            const distance = Math.hypot(point.x - eye.x, point.z - eye.z);
+            ground.set(point.x, point.y, point.z);
+            if (eye.y - point.y >= .45 && distance >= .3 && distance <= 5) {
+              if (stableSince === undefined || ground.distanceTo(candidate) > .16) {
+                candidate.copy(ground);
+                stableSince = time;
+              }
+              if (time - stableSince >= 350) {
+                anchor.position.copy(ground);
+                anchor.rotation.y = Math.atan2(eye.x - ground.x, eye.z - ground.z);
+                place();
+              }
+            } else stableSince = undefined;
+          } else stableSince = undefined;
+        }
       }
-      renderer.render(scene,camera);
+      renderer.render(scene, camera);
     }
     const ended=()=>{if(!fallback&&!stopped)close()};
     async function cameraMode() {
       if (fallback || stopped) return;
       fallback=true; ready=false; offer(false); clearTimeout(timer);
-      ring.visible=false;
+      setScanning(false);
       try {
         if(session) await endGroundSession(session);
         if(stopped) return;
@@ -167,12 +214,12 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         if(stopped){stream.getTracks().forEach(t=>t.stop());return;}
         film.srcObject=stream; await film.play();
         if(stopped)return;
-        setManual(true);
+        setCameraPreview(true);
         renderer.setAnimationLoop(draw);
-        if(model){ready=true;reset()}
+        if(model)beginScan()
       } catch { error('Allow camera access and open this page over HTTPS to use AR.'); }
     }
-    actions.current={reset:()=>{anchor.scale.setScalar(1);reset()},fallback:()=>void cameraMode()};
+    actions.current=()=>void cameraMode();
     async function start() {
       if(stopped)return;
       renderer=new T.WebGLRenderer({alpha:true,antialias:true});
@@ -193,11 +240,11 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         renderer.setAnimationLoop(draw);
       } catch { await cameraMode(); }
       await asset;
-      if(!stopped && model && (!fallback || film.srcObject)) { ready=true; reset(); }
+      if(!stopped && !ready && model && (!fallback || film.srcObject)) beginScan();
     }
     const suppress=(e:Event)=>e.preventDefault();
     launch.overlayRoot.addEventListener('beforexrselect',suppress);
-    el.addEventListener('pointerup',tap);
+    if (kind === 'Five-v2') el.addEventListener('pointerup',tap);
     window.addEventListener('resize',resize);
     const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close()};
     window.addEventListener('keydown',escape);
@@ -217,13 +264,27 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     };
   },[launch,kind]);
 
-  return createPortal(<section role="dialog" aria-modal="true" aria-label="Wildlife AR" style={{position:'absolute',inset:0,background:manual?'black':'transparent'}}>
+  return createPortal(<section role="dialog" aria-modal="true" aria-label="Wildlife AR" style={{position:'absolute',inset:0,background:cameraPreview?'black':'transparent'}}>
     <video muted autoPlay playsInline ref={video} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>
     <div ref={host} style={{position:'absolute',inset:0,touchAction:'none'}}/>
     <button type="button" className="ar-capsule" style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',left:16}} onClick={close}>Back to map</button>
     <div style={{position:'absolute',bottom:'calc(24px + env(safe-area-inset-bottom))',left:16,right:16,display:'grid',justifyItems:'center',gap:10,pointerEvents:'none'}}>
-      {hint && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:20,textAlign:'center'}}>{hint}</p>}
-      {(failed||offerCamera||placed) && <button type="button" className="ar-capsule" style={{pointerEvents:'auto'}} onClick={failed?onRetry:offerCamera?actions.current.fallback:actions.current.reset}>{failed?'Retry':offerCamera?'Use camera mode':'Reposition'}</button>}
+      {hint && !scanning && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:0,textAlign:'center'}}>{hint}</p>}
+      {scanning && <div role="status" style={{background:'rgba(0,0,0,.82)',color:'white',padding:'20px 24px',maxWidth:340,textAlign:'center'}}>
+        <style>{`
+          .wildlife-scan-phone { animation: wildlife-scan 2.2s ease-in-out infinite; transform-origin: center; }
+          @keyframes wildlife-scan { 0%,100% { transform:translateX(-12px) rotate(-14deg) } 50% { transform:translateX(12px) rotate(14deg) } }
+          @media (prefers-reduced-motion: reduce) { .wildlife-scan-phone { animation:none } }
+        `}</style>
+        <svg aria-hidden="true" width="120" height="52" viewBox="0 0 120 52" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M32 26H12m0 0 6-5m-6 5 6 5m70-5h20m0 0-6-5m6 5-6 5"/>
+          <g className="wildlife-scan-phone"><rect x="49" y="8" width="22" height="36" rx="3"/><path d="M57 39h6"/></g>
+        </svg>
+        <div><strong>{cameraPreview ? 'Aim at the ground' : 'Scan the ground'}</strong></div>
+        <div>{cameraPreview ? 'Angle your phone down slightly. The model will appear in the camera preview automatically.' : 'Point your phone at the ground and slowly sweep it left and right. Hold steady when you find a flat area.'}</div>
+      </div>}
+      {(failed || offerCamera) && <button type="button" className="ar-capsule" style={{pointerEvents:'auto'}}
+        onClick={failed ? onRetry : actions.current}>{failed ? 'Retry' : 'Use camera preview'}</button>}
     </div>
   </section>,launch.overlayRoot);
 }
