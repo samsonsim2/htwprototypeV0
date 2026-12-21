@@ -8,6 +8,7 @@ import type { Wildlife } from './ar/wildlife';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { applyWildlifeMaterials } from './ar/wildlifeMaterials';
 
+const notePrompt = 'Tap the $5 note on the ground to reveal the Tembusu tree.';
 const widths = {'Mynah-v5': .25, Monitor: 1.25, 'Five-v2': .133, Tembusu: 1};
 
 function release(root: T.Object3D) {
@@ -103,25 +104,20 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
           action.time = i ? clip.duration * (.31 + Math.random() * .28) : 0;
           action.timeScale = count === 2 ? (i ? .87 : 1.09) : 1;
           action.play();
-          const body = count === 2 ? birdOrModel.getObjectByName('Joint0') : undefined;
           const head = count === 2 ? birdOrModel.getObjectByName('Joint1') : undefined;
-          const peckPeriod = i ? 5.1 : 4.3;
-          let elapsed = i ? 2.2 : .55;
-          const baseBody = body?.quaternion.clone(), baseHead = head?.quaternion.clone();
+          const peckPeriod = i ? 6.8 : 5.9;
+          let elapsed = i ? 3.1 : .3;
+          const baseHead = head?.quaternion.clone();
           animate.push(seconds => {
-            if (body && baseBody) body.quaternion.copy(baseBody);
             if (head && baseHead) head.quaternion.copy(baseHead);
             mixer.update(seconds);
-            if (!body || !head || !baseBody || !baseHead) return;
-            baseBody.copy(body.quaternion);
+            if (!head || !baseHead) return;
             baseHead.copy(head.quaternion);
             elapsed += seconds;
             const phase = elapsed % peckPeriod;
-            const dip = Math.max(0, 1 - Math.abs(phase - 1.4) / .55);
-            const secondDip = Math.max(0, 1 - Math.abs(phase - 2.05) / .31) * .75;
-            const depth = Math.sin(Math.max(dip, secondDip) * Math.PI / 2);
-            body.quaternion.premultiply(peckRotation.setFromAxisAngle(peckAxis, depth * .66));
-            head.quaternion.premultiply(peckRotation.setFromAxisAngle(peckAxis, depth * .34));
+            const progress = Math.min(1, phase / 1.85);
+            const bend = Math.sin(Math.PI * progress) ** 2;
+            head.quaternion.multiply(peckRotation.setFromAxisAngle(peckAxis, bend * .52));
           });
         }
       }
@@ -146,7 +142,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
       setScanning(false);
       offer(false);
       clearTimeout(timer);
-      tell(kind === 'Five-v2' ? 'Tap the $5 note on the ground to reveal the Tembusu tree.' : '');
+      tell(kind === 'Five-v2' ? notePrompt : '');
     }
     async function reveal() {
       if (growing || !model.visible) return;
@@ -164,7 +160,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
           anchor.position.set(0, -.9, -2.5);
           camera.rotation.x = -.12;
         }
-        tell('Tembusu tree');
+        tell('');
       } catch { if (!stopped) tell('Tree unavailable. Tap the note to try again.'); }
       finally { growing=false; }
     }
@@ -288,6 +284,10 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
     <video muted autoPlay playsInline ref={video} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>
     <div ref={host} style={{position:'absolute',inset:0,touchAction:'none'}}/>
     <button type="button" className="ar-capsule" style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',left:16}} onClick={close}>Back to map</button>
+    {hint === notePrompt && <div style={{position:'absolute',top:'calc(64px + env(safe-area-inset-top))',
+      left:16,right:16,display:'grid',justifyItems:'center',pointerEvents:'none'}}>
+      <p role="status" style={{margin:0,background:'rgba(0,0,0,.64)',color:'white',padding:'10px 16px',textAlign:'center'}}>{hint}</p>
+    </div>}
     {scanning && <div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:16,pointerEvents:'none'}}>
       <div role="status" style={{background:'rgba(0,0,0,.64)',color:'white',padding:'22px 24px',width:'min(100%, 340px)',
         boxSizing:'border-box',display:'grid',justifyItems:'center',alignContent:'center',gap:8,textAlign:'center'}}>
@@ -304,7 +304,7 @@ export default function WildlifeAR({kind, launch, onClose, onRetry}: {
         <div>{cameraPreview ? 'Angle your phone down slightly. The model will appear in the camera preview automatically.' : 'Point your phone at the ground and slowly sweep it left and right. Hold steady when you find a flat area.'}</div>
       </div></div>}
     <div style={{position:'absolute',bottom:'calc(24px + env(safe-area-inset-bottom))',left:16,right:16,display:'grid',justifyItems:'center',gap:10,pointerEvents:'none'}}>
-      {hint && !scanning && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:0,textAlign:'center'}}>{hint}</p>}
+      {hint && hint !== notePrompt && !scanning && <p role="status" style={{background:'#111d',padding:'10px 16px',borderRadius:0,textAlign:'center'}}>{hint}</p>}
       {(failed || offerCamera) && <button type="button" className="ar-capsule" style={{pointerEvents:'auto'}}
         onClick={failed ? onRetry : actions.current}>{failed ? 'Retry' : 'Use camera preview'}</button>}
     </div>
